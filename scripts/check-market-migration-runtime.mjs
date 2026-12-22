@@ -33,9 +33,9 @@ assert.equal(installed.migrated_references,1);
 const newMeta=JSON.parse(fs.readFileSync(path.join(profile,'node_modules',PACKAGE,'package.json')));
 await verifyInstalledPackage(profile,newMeta);
 assert.deepEqual(JSON.parse(fs.readFileSync(path.join(profile,'package.json'))).dsh.profile.bundles,[...previousBundles.filter(n=>n!=='dsh-purge'),PACKAGE]);
-assert.equal(fs.readFileSync(config,'utf8'),original.replace('name: dsh-purge\n','name: "dsh-purge-community"\n'));
+assert.equal(fs.readFileSync(config,'utf8'),original.replace('name: dsh-purge\n','name: "dsh-purge-own"\n'));
 const composed=run(['--profile','web','--dump-config']);
-assert.equal((composed.match(/name: dsh-purge-community\s/g)||[]).length,1);
+assert.equal((composed.match(/name: dsh-purge-own\s/g)||[]).length,1);
 assert.match(composed,/PRIVATE SENTINEL/);preserved();
 // User changes after migration must survive rollback and re-upgrade.
 fs.appendFileSync(config,'\n# later user edit\n');
@@ -46,7 +46,7 @@ preserved();
 // The safety snapshot must also support undoing a rollback, with references intact.
 await manager.rollback(rolledBack.backup_id);
 await verifyInstalledPackage(profile,newMeta);
-assert.match(fs.readFileSync(config,'utf8'),/name: "dsh-purge-community"/);
+assert.match(fs.readFileSync(config,'utf8'),/name: "dsh-purge-own"/);
 assert.match(fs.readFileSync(config,'utf8'),/# later user edit/);preserved();
 await manager.rollback(installed.backup_id);preserved();
 await manager.install(candidate,{reason:'before-migration'});preserved();

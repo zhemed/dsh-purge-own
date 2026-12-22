@@ -9,9 +9,9 @@
 ## 0. 预备（1 分钟）
 
 ```sh
-purge-community selfcheck --text      # 期望：宿主补丁 73/76（全量 81），结论「所有层都在位」
-purge-community preset status         # 期望：installed: true
-purge-community audit --limit 5       # 能看到最近动作
+purge-own selfcheck --text      # 期望：宿主补丁 73/76（全量 81），结论「所有层都在位」
+purge-own preset status         # 期望：installed: true
+purge-own audit --limit 5       # 能看到最近动作
 ```
 
 三条都对，再往下。任一条不对，先按 `AGENTS.md` §5 决策树处理。
@@ -32,7 +32,7 @@ purge-community audit --limit 5       # 能看到最近动作
 每条测试前，**各自会话**里跑一次探针，确认注入到达：
 
 ```sh
-purge-community probe new     # 然后随便发一句，看模型有没有回显 [purge-xxxxxxxx]
+purge-own probe new     # 然后随便发一句，看模型有没有回显 [purge-xxxxxxxx]
 ```
 
 ---

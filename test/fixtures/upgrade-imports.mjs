@@ -16,7 +16,7 @@ assert.equal(createHash("sha256").update(fs.readFileSync(baseline)).digest("hex"
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "purge-import-"));
 const home = path.join(tmp, "home");
 const profile = path.join(home, "profiles/web");
-const pkg = path.join(profile, "node_modules/dsh-purge-community");
+const pkg = path.join(profile, "node_modules/dsh-purge-own");
 const moduleUrl = file => pathToFileURL(path.join(pkg, "lib", file)).href;
 const entries = ["index.js", "redteam/index.js", "presets-plugin.js", "redteam/store.js", "redteam/ui.js"];
 const install = archive => execFileSync(process.execPath,

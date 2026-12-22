@@ -2,7 +2,7 @@
 // and tool are local fixtures. The agent loop, manager and HMR are real.
 import {pathToFileURL} from "node:url";
 
-const target = "dsh-purge-community";
+const target = "dsh-purge-own";
 
 export function apply(ctx) {
   let agent, llm, turn, result, issued;

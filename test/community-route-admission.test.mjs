@@ -54,7 +54,7 @@ test("回环与非回环绑定地址之外的 Host 一律拒绝", () => {
  * 其余服务缺失时 apply 会抛错，但路由往往已经注册完毕 —— 所以用 try 包住。
  */
 async function bootRoutes(t, hostEntries = []) {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), "purge-community-route-"));
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "purge-own-route-"));
   const savedHome = process.env.DSH_HOME;
   const savedTrusted = process.env.PURGE_TRUSTED_HOSTS;
   process.env.DSH_HOME = home;

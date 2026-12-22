@@ -118,15 +118,15 @@ test("an uninstalled file: dependency is reported as skipped, not silently ignor
       JSON.stringify({
         name: "profile",
         private: true,
-        dependencies: { "dsh-purge-community": `file:${path.join(home, "x.tgz")}` },
-        dsh: { profile: { bundles: ["dsh-purge-community"] } },
+        dependencies: { "dsh-purge-own": `file:${path.join(home, "x.tgz")}` },
+        dsh: { profile: { bundles: ["dsh-purge-own"] } },
       }),
     );
     process.env.DSH_HOME = home;
     const { planUpdates } = await import("../lib/update.js");
     const plan = planUpdates();
     assert(Array.isArray(plan.skipped), "plan exposes skipped sites");
-    const hit = plan.skipped.find((s) => s.package === "dsh-purge-community");
+    const hit = plan.skipped.find((s) => s.package === "dsh-purge-own");
     assert(hit, "the file: dependency is surfaced");
     assert.match(hit.reason, /没有安装目录/);
     assert(hit.spec.startsWith("file:"), "the offending spec is included");

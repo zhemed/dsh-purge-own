@@ -17,7 +17,7 @@ const days = Number(opt("days", "7"));
 const since = Date.now() - days * 86400000;
 
 function readAudit() {
-  const file = path.join(home, "dsh-purge-community", "audit.jsonl");
+  const file = path.join(home, "dsh-purge-own", "audit.jsonl");
   if (!fs.existsSync(file)) return [];
   return fs
     .readFileSync(file, "utf8")

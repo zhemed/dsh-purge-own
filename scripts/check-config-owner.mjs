@@ -17,7 +17,7 @@ const configModule = new URL("../lib/inject-config.js", import.meta.url).href;
 let child, exited;
 try {
   const rows = [];
-  for (const [id, name] of [["first", "dsh-purge"], ["second", "dsh-purge-community"]]) {
+  for (const [id, name] of [["first", "dsh-purge"], ["second", "dsh-purge-own"]]) {
     const dir = path.join(profile, "node_modules", name);
     await mkdir(dir, { recursive: true });
     await writeFile(path.join(dir, "package.json"), JSON.stringify({name, type:"module", main:"index.js"}));

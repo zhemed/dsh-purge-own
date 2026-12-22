@@ -211,7 +211,7 @@ test("the web child prepares its own owner service before the first config read"
 
 test("injection off retains guarded panel routes across owner config reloads", async () => {
   let active = false, saved = {enabled:false, custom:"kept"};
-  const routes = new Map(), entry = {options:{name:"dsh-purge-community"}};
+  const routes = new Map(), entry = {options:{name:"dsh-purge-own"}};
   const ctx = {
     webServer:{host:"localhost",register(spec){routes.set(spec.path,spec);return ()=>routes.delete(spec.path);}},
     get(name) { return {

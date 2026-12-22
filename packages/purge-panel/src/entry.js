@@ -19,7 +19,7 @@ import { WelcomeNotice } from "./components/welcome.js";
 import { EnvAdaptSendGate } from "./components/env-gate.js";
 import { CompactionGuardNotice } from "./components/compaction-guard.js";
 
-export const name = __COMMUNITY__ ? "dsh-purge-community" : "dsh-purge-panel";
+export const name = __COMMUNITY__ ? "dsh-purge-own" : "dsh-purge-panel";
 
 export const inject = ["slots", "locale"];
 
@@ -83,7 +83,7 @@ function NoticePage() {
     {
       inline: true,
       repo: __COMMUNITY__
-        ? "https://github.com/kingcharleslzy-ai/dsh-purge"
+        ? "https://github.com/zhemed/dsh-purge-own"
         : undefined,
     },
     h(PurgePage),
@@ -107,7 +107,7 @@ export function PanelOverlays() {
       ? null
       : h(WelcomeNotice, {
           repo: __COMMUNITY__
-            ? "https://github.com/kingcharleslzy-ai/dsh-purge"
+            ? "https://github.com/zhemed/dsh-purge-own"
             : undefined,
         }),
     h(EnvAdaptSendGate),
@@ -170,7 +170,7 @@ export function apply(ctx) {
     ctx.slots.register(
       {
         name: "plugins.bundle.config",
-        key: __COMMUNITY__ ? "dsh-purge-community" : "dsh-purge-panel",
+        key: __COMMUNITY__ ? "dsh-purge-own" : "dsh-purge-panel",
         inject: () => ({ t }),
       },
       DetailSettings,

@@ -43,7 +43,7 @@ for (const prefix of ["/", "/app/fn-deepseek-harness/"]) {
   const moduleUrl =
     "https://host.test:58983" +
     prefix +
-    "plugins/dsh-purge-community/client.js?rev=1";
+    "plugins/dsh-purge-own/client.js?rev=1";
   assert.equal(
     apiUrl("/dsh-purge/status", { href, moduleUrl }),
     "https://host.test:58983" + prefix + "dsh-purge/status",

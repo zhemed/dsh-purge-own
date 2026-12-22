@@ -923,7 +923,7 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
       h(
         "a",
         {
-          href: "https://github.com/kingcharleslzy-ai/dsh-purge/releases",
+          href: "https://github.com/zhemed/dsh-purge-own/releases",
           target: "_blank",
           rel: "noreferrer",
         },

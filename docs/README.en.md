@@ -1,19 +1,19 @@
 <div align="center">
 
-# dsh-purge Community
+# dsh-purge-own
 
-**Helping your AI assistant stay focused on your learning and hands-on work.**
+**Self-hosted prompt and configuration management for DeepSeek Harness (zhemed baseline)**
 
-A self-hosted add-on for DeepSeek Harness: prompt and configuration management · 73 host patches · layered status checks
+73 host patches · layered status checks · full settings page in the sidebar · based on dsh-purge Community v1.8.19
 
-[![Release](https://img.shields.io/github/v/release/kingcharleslzy-ai/dsh-purge?label=release)](https://github.com/kingcharleslzy-ai/dsh-purge/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Stars)](https://github.com/kingcharleslzy-ai/dsh-purge/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Forks)](https://github.com/kingcharleslzy-ai/dsh-purge/forks)
-[![GitTrend daily rank 18 on October 21, 2026](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
+[![Release](https://img.shields.io/github/v/release/zhemed/dsh-purge-own?label=release)](https://github.com/zhemed/dsh-purge-own/releases)
+[![Checks](https://github.com/zhemed/dsh-purge-own/actions/workflows/community.yml/badge.svg)](https://github.com/zhemed/dsh-purge-own/actions/workflows/community.yml)
 
-Current version 1.8.19 · supports **DSH Desktop 0.3.0-rc.4** · [0.3.0-rc.1 / rc.2 / rc.3 / rc.4 compatibility](compatibility.md)
+Current version 0.0.1 · supports **DSH Desktop 0.3.0-rc.4** · [0.3.0-rc.1 / rc.2 / rc.3 / rc.4 compatibility](compatibility.md)
 
-**Original project and author:** independently maintained from [dsh-purge by 小杨 / YuJunZhiXue](https://github.com/YuJunZhiXue/dsh-purge). The original repository is available again. Original attribution, copyright and the MIT license are retained; this community distribution is not an official upstream release.
+0.0.1 is the initial baseline of dsh-purge-own, independently maintained from dsh-purge Community v1.8.19.
+
+**Origin and attribution:** based on [dsh-purge Community](https://github.com/kingcharleslzy-ai/dsh-purge) v1.8.19, a community fork of [dsh-purge by 小杨 / YuJunZhiXue](https://github.com/YuJunZhiXue/dsh-purge). Original copyright, attribution and the MIT license are retained; see [NOTICE.md](../NOTICE.md) and [LICENSE](../LICENSE).
 
 [Install with an agent or by hand](#install)
 
@@ -23,42 +23,9 @@ Current version 1.8.19 · supports **DSH Desktop 0.3.0-rc.4** · [0.3.0-rc.1 / r
 
 ---
 
-## Deepfall — Open-Source macOS Skydive, Built for DeepSeek
-
-**A slim bar at the top of your screen. Press `⌥ Space`, say or type what you need, and it works your Mac for you.**
-
-<table width="100%">
-<tr>
-<td width="33%" align="center" valign="top"><img src="https://raw.githubusercontent.com/kingcharleslzy-ai/deepfall/v0.16.0/assets/09-hero-workspace.png" width="100%" alt="Deepfall at work: the bar at the top of the screen shows it running with a red Stop button while the browser below searches on its own"><br><sub>Sits up top, gets work done</sub></td>
-<td width="33%" align="center" valign="top"><img src="https://raw.githubusercontent.com/kingcharleslzy-ai/deepfall/v0.16.0/assets/v014-onboarding-welcome.png" width="100%" alt="First-launch welcome screen: the whale icon, the Deepfall name and three key points, with the five setup steps along the top"><br><sub>Five-step guided setup</sub></td>
-<td width="33%" align="center" valign="top"><img src="https://raw.githubusercontent.com/kingcharleslzy-ai/deepfall/v0.16.0/assets/v016-settings-permissions.png" width="100%" alt="Settings, System Permissions: the two grants needed for computer control and the optional microphone, Calendar and Reminders all show as allowed; Desktop, Downloads and Documents are asked for only when needed"><br><sub>Native settings, clear permissions</sub></td>
-</tr>
-</table>
-
-- **Works in the background, never fights you for the mouse**　Find a picture and set it as your wallpaper, build a three-slide deck in WPS, fill in a sheet, add events to Apple Calendar and Reminders. Keep chatting and browsing in other apps; it only stops, and hands control back, when you touch the app it is using.
-- **Installs like any Mac app**　About 2.3 MB and notarized by Apple. Drag it into Applications, open it and click through a five-step guided setup. No Terminal, and no Node or DSH needed first.
-- **Stays out of your Purge setup**　It runs on its own and loads none of your plugins. Put private apps on the block list and it leaves them alone; it never force-quits your apps, and one click in Settings removes it completely.
-- **Free, open source, straight to DeepSeek**　Use your own DeepSeek account or API key, and switch between voice and typing any time.
-
-<p align="center">
-<a href="https://github.com/kingcharleslzy-ai/deepfall/releases/download/v0.16.0/Deepfall-0.16.0.dmg"><strong>⬇ Download Deepfall 0.16.0 (.dmg)</strong></a>　　<a href="https://github.com/kingcharleslzy-ai/deepfall"><strong>See the full demo and setup guide →</strong></a><br>
-<sub>v0.16.0 · notarized by Apple · Apple silicon and Intel · macOS 15.4 or later</sub>
-</p>
-
-<details>
-<summary>Prefer Terminal? One line installs it too</summary>
-
-```sh
-curl -fsSL https://github.com/kingcharleslzy-ai/deepfall/releases/download/v0.16.0/install.sh | sh
-```
-
-</details>
-
-<sub>The interface is mostly Chinese; instructions in English are understood. Start in windows that hold nothing private and let it stop before important actions. DeepSeek usage is billed to your own account.</sub>
-
 ## What it is
 
-dsh-purge Community runs entirely on your own machine and gathers the parts of daily use that cost the most attention:
+dsh-purge-own runs entirely on your own machine and gathers the parts of daily use that cost the most attention:
 
 - **See the state** — whether the install, patches and prompt injection are actually ready;
 - **Fewer round trips** — repeated confirmations and interruptions collapse into one setting;
@@ -86,32 +53,24 @@ Local learning, personal projects, automation experiments and maintenance work. 
 
 **Ask your agent** by copying this request:
 
-> Install the latest stable release of https://github.com/kingcharleslzy-ai/dsh-purge into the DSH instance I use. Read the installation section in AGENTS.md first. If an older Purge is installed, migrate it in place and keep my settings. Report the installed version and profile. Leave the restart to me.
+> Install the latest stable release of https://github.com/zhemed/dsh-purge-own into the DSH instance I use. Read the installation section in AGENTS.md first. If an older Purge is installed, migrate it in place and keep my settings. Report the installed version and profile. Leave the restart to me.
 
-**Install by hand in DSH Desktop**
+**Install by hand (CLI)**
 
-1. Open Plugins → Discover → Add index source. If Discover is missing, enable Custom plugin market under Plugins → Experimental plugins → More.
-2. Paste `https://kingcharleslzy-ai.github.io/dsh-purge/index.json`, save, and select **dsh-purge Community**.
-3. Verify the repository is `kingcharleslzy-ai/dsh-purge`, click Install, then check the version in the installed plugins list.
-
-Catalog maintainers can synchronize versioned install targets from the [community index](https://kingcharleslzy-ai.github.io/dsh-purge/index.json). Match the package name and repository, and keep the version and commit from the same entry.
-
-Leave the npm registry at its working value. If pnpm requests `github.com/…/yaml` and gets a 404, open Add plugin, paste the versioned TGZ link from the [latest stable release](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest) into the package field, select the official npm registry (or your working private registry), and retry.
-
-- Existing legacy Purge or standalone panel installations: use the community installer below for an in-place migration that preserves settings.
-- CLI/Web users who already have `dsh` on PATH and use the `web` profile can use the official command below. Desktop users should not download another npx host to install into their existing desktop profile.
+1. Use an initialized DSH profile (for example `web`) and run the official CLI with the versioned TGZ:
 
 ```sh
-dsh plugin --profile web add "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.8.19/dsh-purge-community-1.8.19.tgz"
+dsh plugin --profile web add "https://github.com/zhemed/dsh-purge-own/releases/download/v0.0.1/dsh-purge-own-0.0.1.tgz"
 ```
 
-Use the actual instance's profile and `DSH_HOME`. This project distributes via GitHub; do not substitute bare npm package names. The official command does not run our extra Release SHA256 check, migration snapshot or rollback wrapper.
+2. Restart the DSH instance yourself when convenient. The plugin panel appears beside the session title.
+3. A standalone plugin market index is not published for 0.0.1. Use the CLI or the installer scripts below instead.
 
-[Copyable macOS, Windows and Linux installer commands](../README.md#安装) start with downloading the script; no source checkout is assumed. macOS defaults to `/Applications/DeepSeek Harness.app`; Windows requires a uniquely identified exe (otherwise pass `-DshExe`). Open DSH once first to initialize its profile. Paths, custom home/profile and recovery commands are explained in the [installation guide](INSTALLATION.md).
+Use the actual instance's profile and `DSH_HOME`. This project distributes via GitHub releases; do not substitute bare npm package names. The official CLI does not run the installer's SHA256 check, migration snapshot or rollback wrapper.
 
-Dry-run verifies prerequisites, download and SHA256, **not** dependency installation or application startup. Scripts/bootstrap come from this repository's master branch; the archive checksum is not an independent signature for those scripts. A real installation snapshots and invokes the selected official CLI. For unpacked desktops it may repair `app/runtime`; on read-only Linux hosts it may prepare a user-owned host copy and switch a user launcher after success. It never applies host patches or restarts DSH automatically, and does not change the proxy or global npm registry.
+**Installer scripts (macOS, Windows and Linux)** start by downloading the script; no source checkout is assumed. See the [Chinese README](../README.md#安装) for copyable commands or the [installation guide](INSTALLATION.md) for paths, custom home/profile and recovery. Scripts/bootstrap come from this repository's `main` branch; the archive checksum is not an independent signature for those scripts. Open DSH once first to initialize its profile. A real installation snapshots and invokes the selected official CLI. It never applies host patches or restarts DSH automatically.
 
-Record the exit code, installed version and backup ID. The running app can keep the old version until the user manually reopens it. `purge-community` is a profile-local command, not necessarily on global PATH; see [CLI recovery](INSTALLATION.md#cli-rollback). Official references: [bundle installation](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.md) and [plugin markets](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.md).
+Record the exit code, installed version and backup ID. The running app can keep the old version until the user manually reopens it. `purge-own` is a profile-local command, not necessarily on global PATH; see [CLI recovery](INSTALLATION.md#cli-rollback). Official references: [bundle installation](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.md) and [plugin markets](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.md).
 
 ## Panel
 
@@ -127,13 +86,13 @@ Quit and reopen DSH manually after each action. A partial restore reports the fi
 
 ## Commands
 
-`selfcheck`, `status`, `host-status`, `diagnose`, `reanchor`, `probe`, `audit`, `boost`, `preset`, `retry`, `usage` / `prune`, `backup` / `rollback`. See `purge-community --help`.
+`selfcheck`, `status`, `host-status`, `diagnose`, `reanchor`, `probe`, `audit`, `boost`, `preset`, `retry`, `usage` / `prune`, `backup` / `rollback`. See `purge-own --help`.
 
 ## Updates
 
 On the development branch, the Purge composer undo button, setting, and slash command are retired. Legacy HTTP calls, draft restoration and existing conversation history remain supported. Use the undo entry supplied by your host or a separate plugin when available.
 
-Version 1.8.19 keeps Apply on the selected Windows installation, verifies the startup files before switching, and checks what loaded after restart. Navigation, status and preset controls follow the DSH language setting. [Release notes](https://github.com/kingcharleslzy-ai/dsh-purge/releases/tag/v1.8.19).
+0.0.1 is the initial baseline: the code is based on dsh-purge Community v1.8.19, with the package renamed to `dsh-purge-own`, the version reset to 0.0.1, and release/update endpoints moved to this repository. [Release notes](https://github.com/zhemed/dsh-purge-own/releases/tag/v0.0.1).
 
 Two separate preferences (check / install), default check-only every six hours. Installing never restarts the app — you decide when to reopen it.
 
@@ -141,14 +100,14 @@ Two separate preferences (check / install), default check-only every six hours. 
 
 Historical macOS tests on 0.2.2-rc.2 found no patch drift. Windows coverage for that version was limited to preset cards and startup diagnostics. The built-in rewind button has been retired.
 
-Plugin `dsh-purge-community` 1.8.19 · verified on DSH Desktop [0.3.0-rc.4 / 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1](compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 · Node ≥ 18.
+Plugin `dsh-purge-own` 0.0.1 · verified on DSH Desktop [0.3.0-rc.4 / 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1](compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 · Node ≥ 18.
 
 ## Troubleshooting
 
 ```sh
-purge-community selfcheck --json
-purge-community diagnose
-purge-community audit --limit 20
+purge-own selfcheck --json
+purge-own diagnose
+purge-own audit --limit 20
 ```
 
 New releases use patch numbers 0–99 without leading zeros. Existing releases keep their original numbers. See the [release numbering policy](MAINTENANCE.md#发行版本号).
@@ -163,9 +122,9 @@ Agent-facing instructions live in [AGENTS.md](../AGENTS.md); when the two disagr
 
 **Keywords**: DSH plugin · prompt configuration · status self-check · backup and rollback · task continuity
 
-## 1.6.39
+## 0.0.1
 
-Fixes opaque standalone installer download failures with stage-specific diagnostics, bounded retries and system curl fallback. Official HTTPS source, certificate and SHA256 verification remain mandatory. Failed downloads do not modify the existing installation. No proxy changes or automatic restart. See [release notes](releases/1.6.39.md) and [maintenance details](maintenance-issue-52.md).
+Initial baseline maintained by zhemed, based on dsh-purge Community v1.8.19 (original dsh-purge by 小杨 / YuJunZhiXue). Package renamed to `dsh-purge-own`; repository, release assets and update endpoints moved to `zhemed/dsh-purge-own`; upstream attribution and MIT license retained. [Release notes](releases/0.0.1.md).
 
 ## Contributors
 

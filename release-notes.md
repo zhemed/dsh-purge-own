@@ -1,3 +1,19 @@
+# 0.0.1
+
+## 中文
+
+- 初始基线版本，基于 dsh-purge Community v1.8.19 独立维护。
+- 包名改为 `dsh-purge-own`，版本号从 0.0.1 起算；仓库、发行与更新地址切换到 `zhemed/dsh-purge-own`。
+- 保留原 MIT 许可证及小杨 / YuJunZhiXue、dsh-purge Community 的署名与来源说明。
+- 功能与 dsh-purge Community 1.8.19 一致，适配 DSH Desktop / web 0.3.0-rc.4（历史兼容范围见 docs/compatibility.md）。
+
+## English
+
+- Initial baseline, independently maintained from dsh-purge Community v1.8.19.
+- Package renamed to `dsh-purge-own`, version reset to 0.0.1; repository, release and update endpoints moved to `zhemed/dsh-purge-own`.
+- Original MIT license and attribution to 小杨 / YuJunZhiXue and dsh-purge Community are retained.
+- Feature set matches dsh-purge Community 1.8.19 for DSH Desktop / web 0.3.0-rc.4 (see docs/compatibility.md for historical ranges).
+
 # 1.8.19
 
 本版重点修复 Windows 安装、升级和换包。已经安装社区版的用户可以在「状态 → 维护 → 检查社区版更新」升级，无需卸载或清空配置。

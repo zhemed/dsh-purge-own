@@ -1,7 +1,7 @@
 {
-  "name": "dsh-purge-community",
-  "version": "1.8.19",
-  "description": "让 AI 更专注地辅助学习与动手实验：DSH 附加组件，提供状态自检、提示词与规则管理、本机备份与回滚。",
+  "name": "dsh-purge-own",
+  "version": "0.0.1",
+  "description": "dsh-purge-own：DeepSeek Harness 的提示词与配置管理插件，基于 dsh-purge Community 1.8.19 的独立维护基线（原 dsh-purge 作者：小杨 / YuJunZhiXue）。",
   "type": "module",
   "main": "lib/index.js",
   "icon": "./icon.png",
@@ -19,7 +19,7 @@
   },
   "bin": {
     "dsh-purge": "bin/dsh-purge.js",
-    "purge-community": "bin/community.js"
+    "purge-own": "bin/community.js"
   },
   "files": [
     "lib",
@@ -65,7 +65,7 @@
     "deepseek-harness",
     "dsh",
     "dsh-plugin",
-    "purge-community",
+    "purge-own",
     "prompt-management",
     "rules",
     "agent",
@@ -80,11 +80,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kingcharleslzy-ai/dsh-purge.git"
+    "url": "git+https://github.com/zhemed/dsh-purge-own.git"
   },
-  "homepage": "https://github.com/kingcharleslzy-ai/dsh-purge#readme",
+  "homepage": "https://github.com/zhemed/dsh-purge-own#readme",
   "bugs": {
-    "url": "https://github.com/kingcharleslzy-ai/dsh-purge/issues"
+    "url": "https://github.com/zhemed/dsh-purge-own/issues"
   },
   "dsh": {
     "bundle": {
@@ -103,8 +103,8 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.8.19/dsh-purge-community-1.8.19.tgz",
-      "git": "https://github.com/kingcharleslzy-ai/dsh-purge.git"
+      "tarball": "https://github.com/zhemed/dsh-purge-own/releases/download/v0.0.1/dsh-purge-own-0.0.1.tgz",
+      "git": "https://github.com/zhemed/dsh-purge-own.git"
     },
     "compatibility": {
       "dsh": ">=0.2.1-rc.1 <0.4.0-0",
@@ -138,9 +138,13 @@
   "engines": {
     "node": ">=18"
   },
-  "dshTarget": "0.2.1-rc.1 (runtime injection + host patches verified)",
+  "dshTarget": "0.3.0-rc.4",
   "contributors": [
     "小杨 / YuJunZhiXue (original dsh-purge author)",
+    {
+      "name": "kingcharleslzy-ai",
+      "url": "https://github.com/kingcharleslzy-ai"
+    },
     {
       "name": "luowang-ui",
       "url": "https://github.com/luowang-ui"
@@ -167,8 +171,8 @@
     }
   ],
   "author": {
-    "name": "kingcharleslzy-ai",
-    "url": "https://github.com/kingcharleslzy-ai"
+    "name": "zhemed",
+    "url": "https://github.com/zhemed"
   },
   "dependencies": {
     "yaml": "2.9.1"

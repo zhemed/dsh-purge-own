@@ -14,7 +14,7 @@ import { readThinkingEffort, readTuning, writeThinkingEffort, writeTuning } from
 import { createProbe, readProbe } from "../lib/probe.js";
 const rawArgs = process.argv.slice(2);
 // 原版 CLI 的全部动作（apply/revert/uninstall/edit/status）原样保留，
-// purge-community 只做转发，避免两套实现漂移。
+// purge-own 只做转发，避免两套实现漂移。
 const LEGACY = { apply: "--apply", revert: "--revert", uninstall: "--uninstall", edit: "--edit", "legacy-status": "--status" };
 const [op = "status", argument, argument2] = rawArgs,
   home = process.env.DSH_HOME || findDshHome();
@@ -112,7 +112,7 @@ if (LEGACY[op]) {
         result = { written: true, ...preview, status: (await core.patchStatus(host))[row.id] };
       }
     } else {
-      throw Error("用法：purge-community reanchor list | show <id> | apply <id> [--index n] [--lines a-b] [--yes] | clear <id>");
+      throw Error("用法：purge-own reanchor list | show <id> | apply <id> [--index n] [--lines a-b] [--yes] | clear <id>");
     }
   } else if (op === "patches") {
     const sub = (argument || "list").toLowerCase();
@@ -120,7 +120,7 @@ if (LEGACY[op]) {
     const ids = String(argument2 || "").split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0);
     const optIn = (await import("../lib/core.js")).ALL_PATCHES.filter((p) => p.disabledByDefault).map((p) => p.id);
     if (sub === "enable" || sub === "disable") {
-      if (!ids.length) throw Error(`用法：purge-community patches ${sub} ${optIn.join(",") || "<id,id>"}`);
+      if (!ids.length) throw Error(`用法：purge-own patches ${sub} ${optIn.join(",") || "<id,id>"}`);
       const known = new Set(optIn);
       const unknown = ids.filter((id) => !known.has(id));
       if (unknown.length) throw Error(`只有默认关闭的补丁可以手动开关：${[...known].join(",")}（未知：${unknown.join(",")}）`);
@@ -135,7 +135,7 @@ if (LEGACY[op]) {
         ok: true,
         optIn,
         extraPatches: current,
-        hint: "purge-community patches enable 18,19 | disable 18",
+        hint: "purge-own patches enable 18,19 | disable 18",
         note: "默认关闭：开启会取消重复调用提醒与工具结果修剪，长会话上下文会变大",
       };
     }
@@ -150,7 +150,7 @@ if (LEGACY[op]) {
         const next = writeTuning({ refusalDecompose: mode === "on" });
         result = { ok: true, refusalDecompose: next.refusalDecompose, restart_required: false, effective: "next-turn" };
       } else {
-        result = { ok: true, refusalDecompose: readTuning(home).refusalDecompose !== false, hint: "purge-community retry decompose on|off" };
+        result = { ok: true, refusalDecompose: readTuning(home).refusalDecompose !== false, hint: "purge-own retry decompose on|off" };
       }
     } else if (sub === "rescue") {
       const mode = (argument2 || "status").toLowerCase();
@@ -161,7 +161,7 @@ if (LEGACY[op]) {
         result = { ok: true, refusalRetry: next.refusalRetry === true, refusalRetryEffort: next.refusalRetryEffort || "inherit", restart_required: false, effective: "next-turn" };
       } else {
         const t = readTuning(home);
-        result = { ok: true, refusalRetry: t.refusalRetry === true, refusalRetryEffort: t.refusalRetryEffort || "inherit", hint: "purge-community retry rescue on|off（仅拒答后纯文本重试；首次请求档位不变）" };
+        result = { ok: true, refusalRetry: t.refusalRetry === true, refusalRetryEffort: t.refusalRetryEffort || "inherit", hint: "purge-own retry rescue on|off（仅拒答后纯文本重试；首次请求档位不变）" };
       }
     } else {
       const tuning = readTuning(home);
@@ -170,7 +170,7 @@ if (LEGACY[op]) {
         refusalRetry: tuning.refusalRetry === true,
         refusalDecompose: tuning.refusalDecompose !== false,
         refusalRetryEffort: tuning.refusalRetryEffort || "inherit",
-        hint: "purge-community retry on|off | retry decompose on|off | retry rescue on|off",
+        hint: "purge-own retry on|off | retry decompose on|off | retry rescue on|off",
       };
     }
   } else if (op === "thinking") {
@@ -182,7 +182,7 @@ if (LEGACY[op]) {
     } else {
       const current = readThinkingEffort(home);
       if (!current) throw Error("profile 中没有 agent-default-model.reasoningEffort；请先在界面选择一次模型");
-      result = { ok: true, reasoningEffort: current, hint: "purge-community thinking off|low|high|max（只改新会话默认档，不改当前对话）" };
+      result = { ok: true, reasoningEffort: current, hint: "purge-own thinking off|low|high|max（只改新会话默认档，不改当前对话）" };
     }
   } else if (op === "rewind") {
     const sub = (argument || "status").toLowerCase();
@@ -190,7 +190,7 @@ if (LEGACY[op]) {
       const next = writeTuning({ rewind: sub === "on" });
       result = { ok: true, rewind: next.rewind, restart_required: false, effective: "page-refresh" };
     } else {
-      result = { ok: true, rewind: readTuning(home).rewind === true, hint: "purge-community rewind on|off" };
+      result = { ok: true, rewind: readTuning(home).rewind === true, hint: "purge-own rewind on|off" };
     }
   } else if (op === "inject") {
     // 注入位置：head / tail / both。改完下一轮对话即生效（section 每轮回读 tuning），
@@ -202,7 +202,7 @@ if (LEGACY[op]) {
       logAudit("tuning_setting", { setting: "injectPosition", value: next.injectPosition }, home);
       result = { ok: true, injectPosition: next.injectPosition, restart_required: false };
     } else if (sub === "status" || !argument) {
-      result = { ok: true, injectPosition: readTuning(home).injectPosition || "head", hint: "purge-community inject head|tail|both" };
+      result = { ok: true, injectPosition: readTuning(home).injectPosition || "head", hint: "purge-own inject head|tail|both" };
     } else {
       result = { ok: false, error: "injectPosition 只接受 head / tail / both", value: sub };
       process.exitCode = 2;
@@ -214,7 +214,7 @@ if (LEGACY[op]) {
       result = { ok: true, ...probe };
     } else {
       const probe = readProbe();
-      result = { ok: true, active: !!probe, nonce: probe?.nonce || "", hint: "purge-community probe new" };
+      result = { ok: true, active: !!probe, nonce: probe?.nonce || "", hint: "purge-own probe new" };
     }
   } else if (op === "preset") {
     const sub = argument || "status";
@@ -224,11 +224,11 @@ if (LEGACY[op]) {
     } else if (sub === "status" || sub === "path") {
       result = presetStatus(home);
     } else {
-      throw Error("用法：purge-community preset [status|install [--force]]");
+      throw Error("用法：purge-own preset [status|install [--force]]");
     }
   } else if (op === "boost") {
     if (argument === "on" || argument === "off") result = { enabled: writeBoost(argument === "on") };
-    else result = { enabled: readBoost(), hint: "purge-community boost on|off" };
+    else result = { enabled: readBoost(), hint: "purge-own boost on|off" };
   } else if (op === "doctor") {
     const { selfCheck } = await import("../lib/selfcheck.js");
     const report = await selfCheck(aiBase || "", process.env.DSH_HOME || findDshHome());
@@ -241,18 +241,18 @@ if (LEGACY[op]) {
     if (report.state !== "ok") {
       reasons.push(report.state === "broken" ? "运行补丁或自检项损坏" : "插件文件已安装，但补丁/预设尚未完整加载");
       if (pending.length) actions.push("在 Purge 面板点「应用」，然后完整退出重开 DSH");
-      if (broken.length) actions.push("运行 purge-community diagnose 查看损坏项");
+      if (broken.length) actions.push("运行 purge-own diagnose 查看损坏项");
     }
     if (tuning.refusalRetry !== true) {
       reasons.push("自动拒答重试未开启：模型直接拒绝时不会尝试恢复");
-      actions.push("Purge 面板开启「拒答 Off 纯文本救援」或运行 purge-community retry on");
+      actions.push("Purge 面板开启「拒答 Off 纯文本救援」或运行 purge-own retry on");
     } else if (tuning.refusalRetryEffort !== "off") {
       reasons.push("自动重试已开，但救援降档未开启；Max 下可能多次重试仍无交付");
-      actions.push("可尝试 purge-community retry rescue on（首次仍按原档思考）");
+      actions.push("可尝试 purge-own retry rescue on（首次仍按原档思考）");
     }
     if (effort === "off") {
       reasons.push("新会话默认关闭思考：交付更稳，但复杂任务推理深度下降");
-      actions.push("需要思考时运行 purge-community thinking max 或 high");
+      actions.push("需要思考时运行 purge-own thinking max 或 high");
     } else if (!effort) reasons.push("未读取到新会话默认推理档；可能配置未落盘或 profile 非 desktop");
     result = {
       ok: report.state === "ok",
@@ -346,7 +346,7 @@ if (LEGACY[op]) {
     });
   } else
     throw Error(
-      "用法：purge-community status | host-status | diagnose | selfcheck [--json] | boost on|off | rewind on|off | patches [list|enable ids|disable ids] | probe [new] | audit [--limit n] | preset [status|install] | backup [prune|usage] | rollback <备份ID> | migrate <tgz> | apply | revert | uninstall | edit",
+      "用法：purge-own status | host-status | diagnose | selfcheck [--json] | boost on|off | rewind on|off | patches [list|enable ids|disable ids] | probe [new] | audit [--limit n] | preset [status|install] | backup [prune|usage] | rollback <备份ID> | migrate <tgz> | apply | revert | uninstall | edit",
     );
   console.log(JSON.stringify(result, null, 2));
 } catch (e) {

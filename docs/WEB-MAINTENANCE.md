@@ -31,7 +31,7 @@
 
 未指定时，安装器只在当前启动路径/目标宿主中定位：npm 部署读取 `@deepseek-ai/dsh` 的 package.json 中声明的 `bin.dsh`；Desktop 使用该实例自身的 Resources。不会从 PATH、其他全局 npm 安装或另一份桌面应用猜一个 CLI。
 
-子进程使用当前服务的 Node 执行 JS CLI，并传入当前 `DSH_HOME` 与选定的 profile。独立运行 `purge-community` 时，如无法从启动信息确定目标，请明确设置 `DSH_BASE` 或 `PURGE_DSH_CLI`；不要让它猜另一份安装。
+子进程使用当前服务的 Node 执行 JS CLI，并传入当前 `DSH_HOME` 与选定的 profile。独立运行 `purge-own` 时，如无法从启动信息确定目标，请明确设置 `DSH_BASE` 或 `PURGE_DSH_CLI`；不要让它猜另一份安装。
 
 ## Web 与 Desktop 共存
 

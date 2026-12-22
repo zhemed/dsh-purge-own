@@ -87,7 +87,7 @@ if (step === 'before') {
   execFileSync(exe,['--expose-internals',cli,'plugin','--profile','desktop','add',pkg],{
     cwd:profile,stdio:'inherit',timeout:180000,env:{...process.env,ELECTRON_RUN_AS_NODE:'1',DSH_PROFILE:'desktop'}
   });
-  assert(fs.statSync(path.join(profile,'node_modules/dsh-purge-community/lib/index.js')).isFile());
+  assert(fs.statSync(path.join(profile,'node_modules/dsh-purge-own/lib/index.js')).isFile());
   assert.equal(fs.readFileSync(prompt,'utf8'),'unchanged');
   assert.deepEqual(fs.readFileSync(path.join(cache,'runtime.json')),fs.readFileSync(path.join(root,'old-meta')));
   console.log('PASS: desktop CLI installed plugin');

@@ -317,7 +317,7 @@ test("startup and maintenance report the same mixed versions in a desktop-hosted
     assert.equal(compatibility.prompt_version, "0.2.1-rc.2");
     assert.equal(compatibility.qualified, false);
     assert.ok(warnings.mock.calls.some(({ arguments: args }) =>
-      args[0] === `[dsh-purge-community] ${compatibility.message}`));
+      args[0] === `[dsh-purge-own] ${compatibility.message}`));
   } finally {
     await dispose();
   }
@@ -632,7 +632,7 @@ test("preset save preflights the whole host, rolls back failed edits and preserv
   const {pattern,replace}=ALL_PATCHES.find(p=>p.id===89).replacements[0];
   const file=write(path.join(fx.physicalHost,"dsh-tool-ask-user/lib/index.js"),replace);
   const backup=file+".dshpurge.bak";
-  const entry={options:{name:"dsh-purge-community"}};
+  const entry={options:{name:"dsh-purge-own"}};
   let saved={enabled:true,custom:"untouched"}, refuse=true, edits=0;
   const {read,dispose}=await boot(fx,{config:{...saved},services:{
     loader:{entries:()=>[entry]},

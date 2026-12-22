@@ -7,7 +7,7 @@ import { installForkRelease } from '../lib/update.js';
 import { profileVersions, summarizeProfileUpdates } from '../lib/update-targets.js';
 import { createUpdateController, savePreferences, updateStatus } from '../lib/update-policy.js';
 import { ensureInstalledRevSeed } from '../lib/reapply.js';
-const PACKAGE = 'dsh-purge-community';
+const PACKAGE = 'dsh-purge-own';
 const release = { version: '1.6.28', ref: 'v1.6.28', latest: true };
 function fixture(t) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'purge-multiprofile-'));
@@ -105,7 +105,7 @@ test('missing sealed desktop pnpm fails before mutation, keeps backup and does n
   const source=path.join(home,'package');
   fs.mkdirSync(source);
   fs.writeFileSync(path.join(source,'package.json'), JSON.stringify({
-    name:PACKAGE,version:release.version,repository:{url:'https://github.com/kingcharleslzy-ai/dsh-purge.git'},
+    name:PACKAGE,version:release.version,repository:{url:'https://github.com/zhemed/dsh-purge-own.git'},
   }));
   const {execFileSync}=await import('node:child_process');
   const candidate=path.join(home,'candidate.tgz');

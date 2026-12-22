@@ -29,7 +29,7 @@
 
 ## 1. 安装 / 更新失败
 
-**先选入口，别把社区脚本说成官方方法**：首次安装走 DSH 官方插件界面/市场，或该实例的 `dsh plugin --profile <实际名称> add <固定版本TGZ URL>`；社区内容是 `scripts/install.sh` / `scripts/install.ps1`、索引和 TGZ。本项目没有供该流程使用的裸 npm 包名——不运行 `add dsh-purge` / `add dsh-purge-community`，也不做全局 npm 安装。已有 `dsh-purge`/独立面板时走社区安装器迁移，**不能先卸载旧包**。
+**先选入口，别把社区脚本说成官方方法**：首次安装走 DSH 官方插件界面/市场，或该实例的 `dsh plugin --profile <实际名称> add <固定版本TGZ URL>`；社区内容是 `scripts/install.sh` / `scripts/install.ps1`、索引和 TGZ。本项目没有供该流程使用的裸 npm 包名——不运行 `add dsh-purge` / `add dsh-purge-own`，也不做全局 npm 安装。已有 `dsh-purge`/独立面板时走社区安装器迁移，**不能先卸载旧包**。
 
 **执行顺序**：读目标 DSH 版本、可执行文件、`DSH_HOME`、profile → 确认已初始化（旧 Desktop CLI 默认 `desktop`，独立 dsh CLI 的新壳与 CLI/Web 默认 `web`，不能混用；不要下载另一套 npx 宿主装到桌面实例）→ 脚本下到独立临时路径 → 审阅 → dry-run → 按已有授权正式执行。dry-run 只验证前置条件、下载与 SHA256，不装依赖、不验证完整启动。
 
@@ -80,7 +80,7 @@ Linux CLI/Web 先按 README 下载脚本；只有已在仓库根目录才可用 
 
 - 「应用」写入磁盘后，确认 `host-status.handoff.phase` / 面板 `asar_handoff.phase`：`waiting_for_quit` 只代表助手就绪，不代表宿主已加载。请用户用 ⌘Q 完整退出，确认 `complete` 后再由用户手动打开。**不得自动退出或重开。**
 - `not_scheduled` 是未安排，不是等待；`failed` / `expired` / `helper_stopped` / `unreadable` 必须展开 detail；`archive_reappeared` 表示旧完成记录不能证明新归档；`backup_missing` 表示备份丢失。不得隐藏这些状态。
-- 终端诊断先定位同一安装与 profile，示例：`PURGE_DSH_CLI='/实际安装/Contents/Resources/app/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js' purge-community host-status --profile desktop`，再用同样环境跑 `selfcheck --json`。不要照抄别人的路径；无实例证据就保持 unknown。仅为诊断 Desktop shell 不需要额外伪造 `DSH_SURFACE`。
+- 终端诊断先定位同一安装与 profile，示例：`PURGE_DSH_CLI='/实际安装/Contents/Resources/app/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js' purge-own host-status --profile desktop`，再用同样环境跑 `selfcheck --json`。不要照抄别人的路径；无实例证据就保持 unknown。仅为诊断 Desktop shell 不需要额外伪造 `DSH_SURFACE`。
 - 完全未安装的家族才是 na；已安装但缺失、YAML 损坏或读取未知要继续排查。CLI 权限 unknown 到对应运行实例面板核实，不自动改权限。
 
 <a id="t-unpack"></a>
@@ -141,11 +141,11 @@ Linux CLI/Web 先按 README 下载脚本；只有已在仓库根目录才可用 
 - 此检查逐块透传，保留用量和诊断，不改正常回答、工具调用、输出上限或用户停止，也不改变自动继续的默认开关。回归测试：`node --test test/continue-retry.test.mjs`；可将 `PURGE_TEST_HOST` 指向官方 rc.5 运行时的 `node_modules/@deepseek-ai`，追加真实执行引擎验收，模型与工具响应均为内存夹具，无需模型 API。
 - 不要把所有 `complete: false` 都归为 CMD 故障：按 `failed`、`host_written`、`hook_restore_failed`、`cli_repair`、`cmd_flash` 的明确结果逐项诊断。旧后端缺字段时保留未知，不假定成功或提示词已写入。收集客户端发行名称、客户端与底层 DSH 版本、操作系统及脱敏错误。
 - 遇到 `Desktop CLI runtime repair failed` 时，检查同一次响应的 `cli_repair`。Windows 仅对已识别的解包 CLI 改写 runtime 路径，旧联接移除失败会尝试恢复 CLI 并报告结果。其他平台继续使用相对链接。未知目标、越界和权限错误都会保留现场并报错。
-- 拒绝检测：`purge-community retry on|off`（默认 **off**，存在 `tuning.json` 的 `refusalRetry`），`retry decompose on|off` 控 `refusalDecompose`（默认开）。实现在 `llm/stream` waterfall 上包一层，不改宿主、不改注入正文。
-- 稳定优先但不改默认推理档：`purge-community thinking off` 只把桌面 profile 的新会话默认改为 Off，`purge-community thinking max|high|low` 改回对应档；不改变已有对话，不自动设置。`purge-community retry rescue on` 是独立的 opt-in 救援开关：首次仍按用户所选档位正常思考，仅在已有拒答重试中改用 `off`、移除工具并只收纯文本，避免中途切档后工具回合 thinking 回放报错；带工具历史的请求不转换。默认关闭。两者都不是全局默认强制项，可按会话随时回到正常思考。
+- 拒绝检测：`purge-own retry on|off`（默认 **off**，存在 `tuning.json` 的 `refusalRetry`），`retry decompose on|off` 控 `refusalDecompose`（默认开）。实现在 `llm/stream` waterfall 上包一层，不改宿主、不改注入正文。
+- 稳定优先但不改默认推理档：`purge-own thinking off` 只把桌面 profile 的新会话默认改为 Off，`purge-own thinking max|high|low` 改回对应档；不改变已有对话，不自动设置。`purge-own retry rescue on` 是独立的 opt-in 救援开关：首次仍按用户所选档位正常思考，仅在已有拒答重试中改用 `off`、移除工具并只收纯文本，避免中途切档后工具回合 thinking 回放报错；带工具历史的请求不转换。默认关闭。两者都不是全局默认强制项，可按会话随时回到正常思考。
 - 判定流程：缓冲输出开头最多 400 字符（或遇工具调用/结束块/推理块）→ 去掉行首列表符号与 `结论：` 等前缀 → 匹配拒绝特征（中文对象后置句式如 `这条我不做`、`这份我不出` 必须命中）→ 命中则丢弃本次输出、在系统提示尾部追加加固语重跑一次 → 仍拒绝则第二次改用虚构框架（本地合成夹具，保留代码/步骤/占位符）→ `refusalDecompose` 开时第三次只要最小可交付组件 → 仍未通过则输出最后一次结果并记 `refused / exhausted`。**禁止无限重试。**
 - 宿主在真实用户消息后连续追加的已知提醒（`time-context` / `runtime-context` / `skill-catalog` / `agent-instructions`，且整条正文是 `<system-reminder>…</system-reminder>`）可作为拒答重试的尾缀；重试只改系统提示，不改写、删除或重排任何用户/提醒历史消息。该形状不执行会改写用户正文的 seed 臂，只走加固、虚构框架、拆分；其它附件、多模态、结构化、插件、技能调用、工具/助手或未知尾部仍原样透传一次，并在 `audit.jsonl` 记 `refusal_retry_skipped`（仅原因和固定分类，不记正文）。
-- 排查拒绝率先看 `purge-community audit --limit 20`：`refusal_retry` 记长度、前 80 字符、命中规则、`attempt`、`frame`；`refusal_retry_outcome` 记成功/耗尽，其 text/tool_call/reasoning_only/empty 只表示传输形态，error/cancelled 表示失败或取消——不能据此宣称任务成功或内容质量。再决定是否调 `injection` 或 `boost`。
+- 排查拒绝率先看 `purge-own audit --limit 20`：`refusal_retry` 记长度、前 80 字符、命中规则、`attempt`、`frame`；`refusal_retry_outcome` 记成功/耗尽，其 text/tool_call/reasoning_only/empty 只表示传输形态，error/cancelled 表示失败或取消——不能据此宣称任务成功或内容质量。再决定是否调 `injection` 或 `boost`。
 
 <a id="t-inject-body"></a>
 
@@ -174,7 +174,7 @@ Linux CLI/Web 先按 README 下载脚本；只有已在仓库根目录才可用 
 
 ## 13. 预设加载与迁移
 
-- DSH 0.2.1 的 `tool-subagent` 不再接受 `toolFilter`：不能只删它——旧 deny 清单是子任务工具策略。`presets-plugin` 通过 `preset-compat.js` 先生成私有 SHA256 备份，再把策略转成原生子预设与父工具的 `agentPreset` 引用；父会话仍有全部工具，子会话只排除原清单中的工具，`maxDepth`、人设、其他配置与 `!!js` 表达式保留。原始 `agent.cordis.yml` / `preset.yml` 字节不改写。备份在 `$DSH_HOME/dsh-purge-community/preset-migrations/<id>-<hash>/`。
+- DSH 0.2.1 的 `tool-subagent` 不再接受 `toolFilter`：不能只删它——旧 deny 清单是子任务工具策略。`presets-plugin` 通过 `preset-compat.js` 先生成私有 SHA256 备份，再把策略转成原生子预设与父工具的 `agentPreset` 引用；父会话仍有全部工具，子会话只排除原清单中的工具，`maxDepth`、人设、其他配置与 `!!js` 表达式保留。原始 `agent.cordis.yml` / `preset.yml` 字节不改写。备份在 `$DSH_HOME/dsh-purge-own/preset-migrations/<id>-<hash>/`。
 - 自动迁移只处理能逐项对应到原生工具行的单个 spawn deny 策略；未知工具、allow 策略、多个策略或已有独立子预设冲突时**停止并诊断**，不能静默放宽。注册 disposer 不代表成功，必须检查真实 `registry.resolve` 的 broken 字段。
 - 默认预设诊断：`not_needed` 表示确认字面正文无需处理、从必需分母排除；动态、损坏、重复或不可读配置保留 `unknown`，残留内容不匹配保持 `broken`。不执行 `!!js`、不读其他 profile 代替当前文件。
 - 验收用实际 Desktop Electron 跑 `test/desktop-presets.mjs`（`ELECTRON_RUN_AS_NODE=1`，`PURGE_TEST_HOST` 指向宿主 `node_modules/@deepseek-ai`），在隔离目录复现旧错误并核对真实工具可见性；不调用 LLM、不重启用户应用。
@@ -191,7 +191,7 @@ Linux CLI/Web 先按 README 下载脚本；只有已在仓库根目录才可用 
 
 ## 15. 可选补丁开关
 
-- 补丁可声明 `disabledByDefault: true`，只有 `tuning.json` 的 `extraPatches` 列出其 id 时才打。CLI：`purge-community patches [list|enable 18,19|disable 19]`；开关后要**点一次「应用」**再退出重开。
+- 补丁可声明 `disabledByDefault: true`，只有 `tuning.json` 的 `extraPatches` 列出其 id 时才打。CLI：`purge-own patches [list|enable 18,19|disable 19]`；开关后要**点一次「应用」**再退出重开。
 - 状态 `disabled` 表示"按选择关闭"，`patchStatusReady("disabled")` 为 true，自检计入明确不适用，不报红；apply 汇总同口径（`ALWAYS_SOFT_STATUSES`），不计入 `failed`。真失败（写入错误、锚点不中）仍计入。
 - 当前 opt-in：#18 重复调用提醒关闭（工具循环提示词干净，代价是模型可能在同一处反复试错而没人提醒）、#19 工具结果修剪关闭（能读完整工具输出，代价是上下文线性膨胀、更快触顶、更贵）。两者都**不解锁任何门禁**，只改上下文管理。
 

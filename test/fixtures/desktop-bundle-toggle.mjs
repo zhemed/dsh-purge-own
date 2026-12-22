@@ -13,7 +13,7 @@ assert.equal(packages.length, 2, "expected 1.8.3 and the candidate");
 const ai = path.join(runtime, "node_modules/@deepseek-ai");
 const entry = path.join(ai, "dsh-desktop-host/lib/index.js");
 const version = JSON.parse(fs.readFileSync(path.join(ai, "dsh-desktop-host/package.json"))).version;
-const name = "dsh-purge-community", probe = "purge-test-toggle";
+const name = "dsh-purge-own", probe = "purge-test-toggle";
 function write(file, value) {
   fs.mkdirSync(path.dirname(file), {recursive:true});
   fs.writeFileSync(file, typeof value === "string" ? value : JSON.stringify(value));

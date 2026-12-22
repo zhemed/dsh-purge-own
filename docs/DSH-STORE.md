@@ -4,13 +4,13 @@
 
 ## 唯一安装目标
 
-- 仓库：`https://github.com/kingcharleslzy-ai/dsh-purge`
+- 仓库：`https://github.com/zhemed/dsh-purge-own`
 - **Plugin path (optional)：`.`**
 - manifest：`package.json`
-- 包名：`dsh-purge-community`
+- 包名：`dsh-purge-own`
 - Bundle：`cordis.patch.yml`
 
-[打开已填写主插件目录的申请表](https://github.com/AI-Scarlett/DSH-Store/issues/new?template=plugin-submission.yml&repository=https%3A%2F%2Fgithub.com%2Fkingcharleslzy-ai%2Fdsh-purge&plugin-path=.)。发送前确认路径框仍为 `.`。表单当前提示“根目录留空”，但其 `safeRelativeDirectory()` 将空值视为自动发现；多插件仓库会因此出现 `SUBMISSION_PACKAGE_AMBIGUOUS`。显式 `.` 才表示根目录。
+[打开已填写主插件目录的申请表](https://github.com/AI-Scarlett/DSH-Store/issues/new?template=plugin-submission.yml&repository=https%3A%2F%2Fgithub.com%2Fzhemed%2Fdsh-purge-own&plugin-path=.)。发送前确认路径框仍为 `.`。表单当前提示“根目录留空”，但其 `safeRelativeDirectory()` 将空值视为自动发现；多插件仓库会因此出现 `SUBMISSION_PACKAGE_AMBIGUOUS`。显式 `.` 才表示根目录。
 
 `packages/purge-panel` 是保留的独立面板包，不是本次主插件安装目标。不要删它或修改功能来消除发现歧义。不要把 `tree/master` 当作可靠的根目录选择，它在当前解析器中仍会回到自动发现。
 

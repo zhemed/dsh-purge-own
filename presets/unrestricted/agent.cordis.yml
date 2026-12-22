@@ -5,7 +5,7 @@
 # 宿主平面（审批、沙箱、模型路由、持久化）仍由 profile 决定——
 # 这些闸由 dsh-purge 的宿主补丁拆，预设不重复实现。
 #
-# 这是 dsh-purge 自带的骨架：`purge-community preset install` 会把它落到
+# 这是 dsh-purge 自带的骨架：`purge-own preset install` 会把它落到
 # $DSH_HOME/.agent-presets/unrestricted/，随后 #76 / #24 这两条补丁才会生效。
 
 # ── identity ────────────────────────────────────────────────────────────────

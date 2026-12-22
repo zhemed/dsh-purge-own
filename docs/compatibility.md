@@ -9,7 +9,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 插件版本 | `dsh-purge-community` 1.8.15 |
+| 插件版本 | `dsh-purge-own` 1.8.15 |
 | 声明范围 | `dsh.compatibility.dsh = ">=0.2.1-rc.1 <0.4.0-0"` |
 | profile | `desktop`、`web` |
 | 逐发行状态字段 | `dsh.compatibility.dshReleases` |
@@ -66,7 +66,7 @@
 | complete 模式注入段 | 排在官方段之前 | `[...dshPurgeSections, ...dshPurgeRest]`，旧宿主有专门迁移 pattern |
 
 - 覆盖顺序：`PURGE_BOOST_ORDER`（环境变量）> `$DSH_HOME/dsh-purge/boost-order.json`（`{"order": 9500}`）> 默认。改文件后开新会话即生效。
-- 切换段位：`purge-community inject head|tail|both`（写 tuning + 记 `tuning_setting`，下一轮生效，不需要重启）。
+- 切换段位：`purge-own inject head|tail|both`（写 tuning + 记 `tuning_setting`，下一轮生效，不需要重启）。
 - 改排序属于**行为变更**：发布前应做真机 A/B（同一组易拒请求，比较 `refusal_retry` 次数与回答形态），不能只靠单测里的 order 数字。
 - 注入正文的契约是 `$DSH_HOME/prompt-inject.md`（用户正文，插件只读）；运行时分注入、强化段、能力说明、boost、probe、postPrompt 与宿主兜底共用同一套预设判定（`excludePresets`）。
 

@@ -6,22 +6,22 @@ import {migrateReferences} from '../lib/market-migration.js';
 test('legacy package references migrate without rewriting settings, comments or expressions', () => {
   const text = `# 私有配置\n- id: dsh-purge\n  name: 'dsh-purge' # keep\n  config:\n    enabled: false\n    postPrompt: |\n      name: dsh-purge\n      用户的自定义正文\n    unknownFutureSetting: 17\n- id: permission\n  config:\n    defaultPreset: standard\n- id: other\n  name: other\n  config: !!js someExpression()\n`;
   const result = migrateReferences(text,yaml);
-  assert.equal(result.text, text.replace("name: 'dsh-purge'", 'name: "dsh-purge-community"'));
-  assert.deepEqual(result.changes,[{id:'dsh-purge',from:'dsh-purge',to:'dsh-purge-community'}]);
+  assert.equal(result.text, text.replace("name: 'dsh-purge'", 'name: "dsh-purge-own"'));
+  assert.deepEqual(result.changes,[{id:'dsh-purge',from:'dsh-purge',to:'dsh-purge-own'}]);
   assert.equal(migrateReferences(result.text,yaml).text,result.text);
   // A later user edit stays in place during rollback of the name reference.
   const edited=result.text.replace('unknownFutureSetting: 17','unknownFutureSetting: 23');
-  assert.equal(migrateReferences(edited,yaml,result.changes).text, edited.replace('"dsh-purge-community"','"dsh-purge"'));
+  assert.equal(migrateReferences(edited,yaml,result.changes).text, edited.replace('"dsh-purge-own"','"dsh-purge"'));
 });
 test('unrelated names, prompt mentions, current package names and custom user choices remain unchanged',()=>{
-  const text='- id: other\n  name: another-plugin\n  config:\n    prompt: dsh-purge\n- id: dsh-purge\n  name: dsh-purge-community\n';
+  const text='- id: other\n  name: another-plugin\n  config:\n    prompt: dsh-purge\n- id: dsh-purge\n  name: dsh-purge-own\n';
   assert.equal(migrateReferences(text,yaml).text,text);
   const changed='- id: dsh-purge\n  name: custom-plugin\n';
-  assert.equal(migrateReferences(changed,yaml,[{id:'dsh-purge',from:'dsh-purge',to:'dsh-purge-community'}]).text,changed);
+  assert.equal(migrateReferences(changed,yaml,[{id:'dsh-purge',from:'dsh-purge',to:'dsh-purge-own'}]).text,changed);
 });
 test('known legacy submodule overrides migrate; malformed, dynamic and ambiguous registrations stop',()=>{
   const text='- id: dsh-purge-redteam-ui\n  name: dsh-purge/redteam/ui\n';
-  assert.match(migrateReferences(text,yaml).text,/"dsh-purge-community\/redteam\/ui"/);
+  assert.match(migrateReferences(text,yaml).text,/"dsh-purge-own\/redteam\/ui"/);
   for(const text of ['- id: dsh-purge\n  name: [', '- id: custom\n  name: dsh-purge\n','- id: dsh-purge\n  name: !!js dsh-purge\n','- insert:\n    - id: dsh-purge\n      name: dsh-purge\n']) assert.throws(()=>migrateReferences(text,yaml));
 });
 
@@ -36,6 +36,6 @@ test('rollback safety records restore community references without losing later 
 });
 test('manual alias rollback restores known entry names without touching prompt or custom entries',async()=>{
   const {aliasRollbackReferences}=await import('../lib/market-migration.js');
-  const text='- id: dsh-purge\n  name: dsh-purge-community\n  config:\n    postPrompt: dsh-purge-community\n- id: other\n  name: custom-plugin\n';
-  assert.equal(migrateReferences(text,yaml,aliasRollbackReferences()).text,text.replace('name: dsh-purge-community','name: "dsh-purge"'));
+  const text='- id: dsh-purge\n  name: dsh-purge-own\n  config:\n    postPrompt: dsh-purge-own\n- id: other\n  name: custom-plugin\n';
+  assert.equal(migrateReferences(text,yaml,aliasRollbackReferences()).text,text.replace('name: dsh-purge-own','name: "dsh-purge"'));
 });

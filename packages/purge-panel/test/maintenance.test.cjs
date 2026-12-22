@@ -132,7 +132,7 @@ test("HTTP 200 business failure shows the update error and rereads recovery back
     return reply({ ok: false, errors: ["CLI not located"] });
   });
   const tree = await mount(h);
-  await click(tree, "检查社区版更新");
+  await click(tree, "检查更新");
   await click(tree, "安装所选版本");
   assert(text(tree).includes("CLI not located"));
   assert(text(tree).includes("recovery"));
@@ -161,7 +161,7 @@ test("successful update reports its version and DSH process restart, not a backu
           }),
   );
   const tree = await mount(h);
-  await click(tree, "检查社区版更新");
+  await click(tree, "检查更新");
   await click(tree, "安装所选版本");
   assert(text(tree).includes("插件已安装：1.6.4"));
   assert(text(tree).includes("仅刷新浏览器不会加载新版后端"));
@@ -343,7 +343,7 @@ test("cached releases and failed fallbacks are visible instead of claiming lates
           ),
     );
     const tree = await mount(h);
-    await click(tree, "检查社区版更新");
+    await click(tree, "检查更新");
     assert(text(tree).includes("额度耗尽"));
     assert(text(tree).includes(failed ? "代理超时" : "缓存列表"));
     assert(!text(tree).includes("当前已是最新正式版"));

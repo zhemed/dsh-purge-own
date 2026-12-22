@@ -1,5 +1,20 @@
 # Attribution
 
+## dsh-purge-own (this repository)
+
+`dsh-purge-own` is an independently maintained fork by **zhemed** (https://github.com/zhemed),
+based on **dsh-purge Community v1.8.19** (https://github.com/kingcharleslzy-ai/dsh-purge),
+which is itself a community-maintained fork of **dsh-purge** by **小杨 / YuJunZhiXue**
+(https://github.com/YuJunZhiXue/dsh-purge).
+
+Original copyright, the MIT license and upstream attribution are retained. The package name and
+version line were changed for this independently maintained baseline; features are based on
+v1.8.19. Modifications made for `dsh-purge-own` are released under the same MIT license.
+
+---
+
+# Attribution
+
 dsh-purge Community is an independently maintained fork of **dsh-purge**, original author **小杨 / YuJunZhiXue**:
 https://github.com/YuJunZhiXue/dsh-purge
 

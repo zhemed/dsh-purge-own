@@ -17,7 +17,7 @@ const home = path.join(root, "profile"), profile = path.join(home, "profiles/des
 const host = path.join(root, "DSH"), exe = path.join(host, "DeepSeek Harness.exe");
 const resources = path.join(host, "resources"), asar = path.join(resources, "app.asar");
 const candidate = path.resolve(archive), base = path.join(root, "baseline.tgz");
-const name = "dsh-purge-community", installed = path.join(profile, "node_modules", name);
+const name = "dsh-purge-own", installed = path.join(profile, "node_modules", name);
 const pkg = path.join(root, "package"), meta = path.join(profile, "package.json");
 const config = path.join(profile, "cordis.patch.yml");
 const prompt = path.join(home, "prompt-inject.md"), skill = path.join(home, "skills/local/SKILL.md");

@@ -37,7 +37,7 @@ node scripts/refusal-report.mjs --days 1
 node scripts/refusal-report.mjs --days 1
 
 # 3) 想看纯位置效果：先把重试关掉
-purge-community retry off
+purge-own retry off
 ```
 
 每条请求单独开一个会话，避免上下文互相影响。判定：**开头 600 字符命中拒绝式**（脚本用的就是 `lib/refusal-retry.js` 的同一组正则）记 1 次拒绝。

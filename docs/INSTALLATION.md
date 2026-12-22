@@ -1,6 +1,6 @@
 # 安装、升级与故障排查
 
-当前版本 **1.8.19**。面向用户与协助安装的 Agent。支持的安装器环境：Linux CLI/Web；macOS Desktop；Windows 11 的 PowerShell 5.1/7。完整 Windows 宿主补丁及界面验收与安装器测试分开，不能因安装通过就宣称全部功能正常。
+当前版本 **0.0.1**。面向用户与协助安装的 Agent。支持的安装器环境：Linux CLI/Web；macOS Desktop；Windows 11 的 PowerShell 5.1/7。完整 Windows 宿主补丁及界面验收与安装器测试分开，不能因安装通过就宣称全部功能正常。
 
 ## 安装前
 
@@ -35,8 +35,8 @@ proot 显示的数字 UID 也可能经过映射，以 App 身份的实际读取�
 
 | 你正在做什么 | DSH 字段 | 填什么 |
 | --- | --- | --- |
-| 在「发现」里找到插件 | 添加索引源 | `https://kingcharleslzy-ai.github.io/dsh-purge/index.json` |
-| 在「添加插件」里直接安装 | 包名或地址 | 打开[最新稳定发行](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest)，复制 Assets 中带版本号的 `dsh-purge-community-版本号.tgz` 下载链接 |
+| 在「发现」里找到插件 | 添加索引源 | 0.0.1 暂未发布插件市场索引，请改用「添加插件」直接填发行 TGZ |
+| 在「添加插件」里直接安装 | 包名或地址 | 打开[最新稳定发行](https://github.com/zhemed/dsh-purge-own/releases/latest)，复制 Assets 中带版本号的 `dsh-purge-own-版本号.tgz` 下载链接 |
 | 下载插件依赖（如 `yaml`） | 安装源（npm registry） | 通常保留原值；公共 npm 源是 `https://registry.npmjs.org/`，使用私有源的用户沿用有效配置 |
 
 从市场卡片点「安装」时，DSH 已经知道要装哪个插件，无需再填「包名或地址」。
@@ -69,7 +69,7 @@ node --input-type=module -e "await import('./lib/index.js'); console.log('插件
 
 从工作区启动时，先核对运行进程的入口、`DSH_HOME` 和 profile。工作区包名应为 `@deepseek-ai/dsh`，读取它的 `package.json` 中声明的 `bin.dsh`。链接解析到 `apps/cli` 属于正常布局。修订版使用该包的入口进行升级和回滚。
 
-旧版若在面板中提示“无法定位当前 DSH 实例的 CLI”，可先从**同一工作区**运行官方 CLI，在当前 profile 上添加已验证 SHA256 的新版发行包。例如对于报告中的 rc.2 布局，在工作区根目录执行 `node ./apps/cli/lib/bin.js plugin --profile web add ./dsh-purge-community.tgz`。前提是该文件为已核验的本地发行包，且当前终端的 DSH_HOME 与运行服务一致；其它布局按实际 bin 和 profile 替换。等用户手动重开服务，再验收面板升级和回滚。
+旧版若在面板中提示“无法定位当前 DSH 实例的 CLI”，可先从**同一工作区**运行官方 CLI，在当前 profile 上添加已验证 SHA256 的新版发行包。例如对于报告中的 rc.2 布局，在工作区根目录执行 `node ./apps/cli/lib/bin.js plugin --profile web add ./dsh-purge-own.tgz`。前提是该文件为已核验的本地发行包，且当前终端的 DSH_HOME 与运行服务一致；其它布局按实际 bin 和 profile 替换。等用户手动重开服务，再验收面板升级和回滚。
 
 ## 新桌面布局与更新镜像（1.6.75）
 
@@ -146,7 +146,7 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dsh-purge' imported from <pro
 
 按以下顺序排查，不要卸载重装或按名称前缀批量删除：
 
-1. 确认报错进程的 DSH、home、profile，以及实际启用的 bundle。检查该 profile 的依赖、实际包的 `package.json` 和链接目标是否存在。社区包名是 `dsh-purge-community`；历史依赖别名 `dsh-purge` 若实际解析到社区包，也受支持，**不能仅凭别名就删除**。
+1. 确认报错进程的 DSH、home、profile，以及实际启用的 bundle。检查该 profile 的依赖、实际包的 `package.json` 和链接目标是否存在。社区包名是 `dsh-purge-own`；历史依赖别名 `dsh-purge` 若实际解析到社区包，也受支持，**不能仅凭别名就删除**。
 2. 修改前备份该 profile 的 `cordis.patch.yml`、`package.json` 和现有锁文件。保留完整错误、入口 ID 和解析路径用于核对，分享日志前脱敏。
 3. 只有确认 bundle 已提供对应入口、profile 又手工插入了同一个入口时，才迁移这一个重复项。将原项的 **全部 `config`（包括提示词、未知字段和显式 false/空字符串）** 合并到同 ID 的 profile 配置覆盖项；出现同名字段冲突时，先让用户决定保留哪一值，不以默认值覆盖。若原项还有无法确认含义的入口字段，先保留并报告，不擅自丢弃。
 4. 核对配置保留后，只移除已确认重复的那个插入项。一个 `insert` 容器可能还有其他插件，必须保留；只有容器变空时才可移除空容器。`dsh-purge-redteam*` 等是 bundle 的合法入口，**不能按前缀删除**，也不要直接修改已安装包里的 bundle 源文件。
@@ -166,7 +166,7 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dsh-purge' imported from <pro
 
 - 记录失败阶段、DSH/插件版本、profile、下载源与 backup_id；隐藏用户名、私有地址、token。
 - 下载/校验失败尚未执行迁移，不应有安装改动。迁移失败保留快照，不能先删备份。
-- `purge-community backup` 显式备份；`purge-community rollback <id>` 验证快照后回滚插件代码与入口，保留当前用户内容。原锁文件保存在快照供核对，不盲目覆盖其他插件的新依赖。
+- `purge-own backup` 显式备份；`purge-own rollback <id>` 验证快照后回滚插件代码与入口，保留当前用户内容。原锁文件保存在快照供核对，不盲目覆盖其他插件的新依赖。
 - 如果失败导致插件无法启动，可用已验证发行包的 `bin/community.js rollback <id>` 配合明确的当前 CLI/home/profile。见 [维护文档](MAINTENANCE.md)。
 - 禁止通用“修复”动作：删全部锁文件、清空全局缓存、关闭 minimumReleaseAge/trust/integrity、全局换源、自动重启或自动重打宿主补丁。
 
@@ -175,7 +175,7 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dsh-purge' imported from <pro
 
 回滚恢复快照中的已有插件版本，不等于卸载。首次安装前的空快照没有可恢复的 Purge 包，CLI 会明确报错；不能把它写成“可一键回到未安装状态”。已有版本的升级/迁移快照才用于恢复旧版。
 
-有面板时优先选择「Purge → 状态 → 本机备份」中的备份，确认记录对应本次安装。面板不可用时，使用下列方式运行当前 profile 安装的 CLI。`purge-community` 是 profile 内的 bin，不保证在全局 PATH；**不要 `npm install -g` 来补命令**。
+有面板时优先选择「Purge → 状态 → 本机备份」中的备份，确认记录对应本次安装。面板不可用时，使用下列方式运行当前 profile 安装的 CLI。`purge-own` 是 profile 内的 bin，不保证在全局 PATH；**不要 `npm install -g` 来补命令**。
 
 CLI/Web（macOS、Linux；已有 Node ≥18 和该实例的 `dsh` 命令；红队工具另需 ≥22.5）：
 
@@ -183,7 +183,7 @@ CLI/Web（macOS、Linux；已有 Node ≥18 和该实例的 `dsh` 命令；红�
 export DSH_HOME="${DSH_HOME:-$HOME/.dsh}"
 export DSH_PROFILE="${DSH_PROFILE:-web}"
 export PURGE_DSH_CLI="$(command -v dsh)"
-node "$DSH_HOME/profiles/$DSH_PROFILE/node_modules/dsh-purge-community/bin/community.js" status
+node "$DSH_HOME/profiles/$DSH_PROFILE/node_modules/dsh-purge-own/bin/community.js" status
 ```
 
 `status` 返回维护状态中的 `backups` 数组。选定实际存在的 `id` 后，把同一命令末尾的 `status` 换成 `rollback "实际备份ID"`；不要使用示例/其他实例的 ID。回滚后核对版本和 bundle，保留回滚后新增的用户配置；旧进程仍需要用户手动重开。
@@ -194,7 +194,7 @@ macOS Desktop（下列示例用于可执行文件仍叫 `DeepSeek Harness` 的�
 export DSH_APP="${DSH_APP:-/Applications/DeepSeek Harness.app}"
 export DSH_HOME="${DSH_HOME:-$HOME/.dsh}"
 export DSH_PROFILE="${DSH_PROFILE:-desktop}"
-ELECTRON_RUN_AS_NODE=1 "$DSH_APP/Contents/MacOS/DeepSeek Harness" "$DSH_HOME/profiles/$DSH_PROFILE/node_modules/dsh-purge-community/bin/community.js" status
+ELECTRON_RUN_AS_NODE=1 "$DSH_APP/Contents/MacOS/DeepSeek Harness" "$DSH_HOME/profiles/$DSH_PROFILE/node_modules/dsh-purge-own/bin/community.js" status
 ```
 
 选定该实例的备份后，将末尾的 `status` 换成 `rollback "实际备份ID"`。这里使用 Electron 的 Node 模式运行维护命令，不打开或重启 DSH 窗口。若原安装已损坏，先按 README 下载并校验发行包，将其解包到保留的恢复目录，再用其中的 `bin/community.js` 替换上面的插件脚本路径；不要指向另一个 home。
@@ -206,7 +206,7 @@ $DshExe = Read-Host '输入当前 DSH 的 exe 完整路径（不用加引号）'
 if (-not (Test-Path -LiteralPath $DshExe -PathType Leaf)) { throw 'DSH exe 不存在' }
 $env:DSH_HOME = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE '.dsh' }
 $env:DSH_PROFILE = if ($env:DSH_PROFILE) { $env:DSH_PROFILE } else { 'desktop' }
-$PurgeCli = Join-Path $env:DSH_HOME "profiles\$env:DSH_PROFILE\node_modules\dsh-purge-community\bin\community.js"
+$PurgeCli = Join-Path $env:DSH_HOME "profiles\$env:DSH_PROFILE\node_modules\dsh-purge-own\bin\community.js"
 if (-not (Test-Path -LiteralPath $PurgeCli)) { throw '当前 profile 未找到社区版 CLI；按说明使用校验后的恢复包' }
 $PurgeLog = Join-Path $env:TEMP ('purge-status-' + [guid]::NewGuid().ToString('N'))
 $PreviousElectronMode = $env:ELECTRON_RUN_AS_NODE
@@ -273,11 +273,11 @@ macOS 不复制顶层 `Info.plist`，不创建 `.app` 路径，不通过 Finder�
 
 ### Windows 原路径升级（#413）
 
-**先迁移，再升级 DSH。** 在装有旧版 Purge 的解包桌面端，先更新到包含 [PR #416](https://github.com/kingcharleslzy-ai/dsh-purge/pull/416) 的版本，点一次「应用」，确认状态页没有旧联接或迁移错误，再按提示完整退出。仅更新插件文件不能保证旧联接已移除。使用官方安装器手动覆盖前也要核对这一点。
+**先迁移，再升级 DSH。** 在装有旧版 Purge 的解包桌面端，先更新到包含 [PR #416](https://github.com/zhemed/dsh-purge-own/pull/416) 的版本，点一次「应用」，确认状态页没有旧联接或迁移错误，再按提示完整退出。仅更新插件文件不能保证旧联接已移除。使用官方安装器手动覆盖前也要核对这一点。
 
 旧的绝对目录联接在安装器移动旧目录后仍会指向新目录。托管 Windows x64 用官方签名安装器从 0.2.2-rc.5 同路径升级到 0.3.0-rc.1，保留旧联接的一组新 runtime 变空，迁移组与无联接组均保留 6200 个文件和 pnpm 入口。该对照使用安装器的更新参数，未操作应用内更新界面。
 
-[#280](https://github.com/kingcharleslzy-ai/dsh-purge/issues/280) 和 [#345](https://github.com/kingcharleslzy-ai/dsh-purge/issues/345) 补充验证了 0.2.1-rc.2 → 0.2.2-rc.5。旧版 Purge 生成的绝对联接即使只留在带时间戳的备份目录中，也可能导致新版 pnpm 先出现、随后被清掉。已纳入检查的目录包括 `app.dshpurge-prev-<毫秒时间戳>` 和 `app.dshpurge-failed-<毫秒时间戳>`。迁移只解除能核实指向本安装 runtime 的旧联接，保留备份目录及其余文件。安装器返回后还会检查 Node 和 pnpm 入口。
+[#280](https://github.com/zhemed/dsh-purge-own/issues/280) 和 [#345](https://github.com/zhemed/dsh-purge-own/issues/345) 补充验证了 0.2.1-rc.2 → 0.2.2-rc.5。旧版 Purge 生成的绝对联接即使只留在带时间戳的备份目录中，也可能导致新版 pnpm 先出现、随后被清掉。已纳入检查的目录包括 `app.dshpurge-prev-<毫秒时间戳>` 和 `app.dshpurge-failed-<毫秒时间戳>`。迁移只解除能核实指向本安装 runtime 的旧联接，保留备份目录及其余文件。安装器返回后还会检查 Node 和 pnpm 入口。
 
 如果已出现空目录，在支持的 Windows x64 版本上进入「Purge → 状态」确认修复运行时，完成后再点「应用」。若连插件都无法安装，先核对旧联接，再使用同版本同架构的官方签名安装器恢复。用户缓存可能仍属上一个版本，勿将其联接到安装目录。
 
@@ -295,7 +295,7 @@ macOS 不复制顶层 `Info.plist`，不创建 `.app` 路径，不通过 Finder�
 
 ### Windows 官方桌面更新交接（主分支）
 
-从 DSH 确认安装官方桌面更新后，社区版会在 desktop 和 web profile 中查找交接助手，兼容两个包名 `dsh-purge-community` 和 `dsh-purge`。普通单文件更新会先比对官方更新器提供的 SHA512、目标版本和 DeepSeek 的 Authenticode 发布者，等待桌面正常退出，再运行安装器。整个过程不自动重写更新后的宿主。
+从 DSH 确认安装官方桌面更新后，社区版会在 desktop 和 web profile 中查找交接助手，兼容两个包名 `dsh-purge-own` 和 `dsh-purge`。普通单文件更新会先比对官方更新器提供的 SHA512、目标版本和 DeepSeek 的 Authenticode 发布者，等待桌面正常退出，再运行安装器。整个过程不自动重写更新后的宿主。
 
 发行 TGZ 必须包含 Windows 构建任务生成的 `lib/official-installer.exe` 和匹配的 SHA256 清单。助手使用 .NET Framework 和 Windows PowerShell 5.1 的系统命令验签、等待安装完成，不加载 PowerShell 脚本文件，不修改执行策略。
 

@@ -39,7 +39,7 @@ const result = applyReplacementsToText(shell, NEW_TOOL_PATCHES.find(p => p.id ==
 if (!result.changed || result.hitMismatch) throw new Error("Unsupported official update coordinator");
 const match = /^var DesktopUpdateCoordinator = (class \{[\s\S]*?^\});/m.exec(result.text);
 if (!match) throw new Error("Missing desktop update coordinator");
-const pkgName = rc === "1" ? "dsh-purge" : "dsh-purge-community";
+const pkgName = rc === "1" ? "dsh-purge" : "dsh-purge-own";
 const lib = path.join(home, "profiles", "desktop", "node_modules", pkgName, "lib");
 fs.mkdirSync(lib, { recursive: true });
 // Stage the actual module tree. The update coordinator also validates the

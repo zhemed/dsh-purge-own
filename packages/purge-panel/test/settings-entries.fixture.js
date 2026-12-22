@@ -41,8 +41,8 @@ window.testEntries = async () => {
   if (!slots.get("sidebar.panellist:dsh-purge"))
     throw Error("missing sidebar link");
   const sidebar = entry("sidebar", "main:dsh-purge");
-  const bundle = entry("bundle", "plugins.bundle.config:dsh-purge-community");
-  const row = entry("row", "plugins.row.config:dsh-purge-community#dsh-purge");
+  const bundle = entry("bundle", "plugins.bundle.config:dsh-purge-own");
+  const row = entry("row", "plugins.row.config:dsh-purge-own#dsh-purge");
   root.render([sidebar, bundle]);
   await until(
     () => select("sidebar")?.value === "6" && select("bundle")?.value === "6",

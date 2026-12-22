@@ -50,7 +50,7 @@ try {
   // handlers so this test cannot run background tasks or model hooks.
   await writeFile(path.join(plugin,'index.js'),`import { apply as boot, installWebServer } from ${moduleUrl('index.js')};
     import { primeOwnerScope } from ${moduleUrl('owner-admission.js')};
-    export const name='dsh-purge-community';
+    export const name='dsh-purge-own';
     export function apply(ctx, cfg) {
       if (cfg.enabled === false) return boot(ctx, cfg);
       primeOwnerScope(ctx);

@@ -40,7 +40,7 @@ export async function runInstallLifecycle({runtime,cli,legacy,previous,archive,t
     assert.deepEqual(fs.readdirSync(home),[]);
     command(['--profile','web','--dump-default-config']);
     const profile=path.join(home,'profiles/web'),config=path.join(profile,'cordis.patch.yml');
-    assert(!fs.existsSync(path.join(profile,'node_modules/dsh-purge-community')));
+    assert(!fs.existsSync(path.join(profile,'node_modules/dsh-purge-own')));
     const sentinelFiles={
       'prompt-inject.md':'PRIVATE USER CONTENT\r\nPlease use concise sentences.\r\n',
       'rules/user.md':'PRIVATE USER RULE',
@@ -52,7 +52,7 @@ export async function runInstallLifecycle({runtime,cli,legacy,previous,archive,t
     }
     fs.appendFileSync(config,'\n# KEEP USER SETTINGS\n');
     let baseline;
-    const alias=scenario==='legacy-migration'||scenario==='alias-upgrade'?'dsh-purge':'dsh-purge-community';
+    const alias=scenario==='legacy-migration'||scenario==='alias-upgrade'?'dsh-purge':'dsh-purge-own';
     if(!scenario.endsWith('first-install')) {
       const old=scenario==='legacy-migration'?legacy:previous;
       command(['plugin','--profile','web','add',scenario==='alias-upgrade'?`${alias}@file:${old}`:old]);
@@ -82,7 +82,7 @@ export async function runInstallLifecycle({runtime,cli,legacy,previous,archive,t
     const backupId=output?.match(/"backup_id"\s*:\s*"([^"]+)"/)?.[1];
     if(output)assert(backupId,'Bootstrap must report the actual backup');
     const afterConfig=fs.readFileSync(config,'utf8');
-    if(baseline&&alias==='dsh-purge')assert.equal(afterConfig,initialConfig.replace('name: dsh-purge\n','name: "dsh-purge-community"\n'));
+    if(baseline&&alias==='dsh-purge')assert.equal(afterConfig,initialConfig.replace('name: dsh-purge\n','name: "dsh-purge-own"\n'));
     else assert.equal(afterConfig,initialConfig);
     // User edits made AFTER the backup must survive rollback/recovery.
     fs.appendFileSync(config,'\n# USER EDIT AFTER BACKUP\n');

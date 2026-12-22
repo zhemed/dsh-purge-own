@@ -194,7 +194,7 @@ assert(
   headStyles[0].textContent.includes(".dshp-dock{display:none!important}"),
 );
 if (process.env.PANEL_CLIENT) {
-  assert.equal(plugin.name, "dsh-purge-community");
+  assert.equal(plugin.name, "dsh-purge-own");
   assert(!seats.some((seat) => seat.spec.id === "dsh-purge-rewind"));
 }
 const railSeat = seats.find((x) => x.spec.name === "sidebar.panellist");
@@ -234,7 +234,7 @@ win.confirm = () => true;
     root.findAllByType("h1").some((x) => x.children.join("") === "Purge"),
     "page title renders",
   );
-  assert(root.findAllByProps({ "aria-label": "社区版维护" }).length);
+  assert(root.findAllByProps({ "aria-label": "版本维护" }).length);
   assert(
     JSON.stringify(tree.toJSON()).includes("0.2.1-rc.1"),
     "the status strip reports the host version from the backend",

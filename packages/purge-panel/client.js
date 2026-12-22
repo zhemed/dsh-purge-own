@@ -9585,7 +9585,7 @@ var panelZh = {
   "page.stillArchive": " \u6362\u5305\u672A\u5B8C\u6210\u3002\u5F53\u524D\u670D\u52A1\u4ECE app.asar \u542F\u52A8\uFF0Capp/ \u7684\u78C1\u76D8\u5199\u5165\u8BA1\u6570\u4E0D\u80FD\u7B97\u4F5C\u672C\u6B21\u5DF2\u52A0\u8F7D\u3002",
   "page.unconfirmed": " \u6362\u5305\u672A\u5B8C\u6210\u3002\u5F53\u524D\u65E0\u6CD5\u786E\u8BA4\u5DF2\u52A0\u8F7D app/ \u4E2D\u7684\u4FEE\u6539\uFF0C\u8BF7\u52FF\u4EE5\u78C1\u76D8\u5199\u5165\u8BA1\u6570\u5224\u65AD\u3002",
   "page.unpacked": "\u2713 \u5DF2\u4ECE\u89E3\u5305\u76EE\u5F55\u542F\u52A8\uFF08\u6362\u5305\u5B8C\u6210\uFF09",
-  "page.community": "\u793E\u533A\u7248 ",
+  "page.community": "\u7248\u672C ",
   "page.authRequired": "\u6F14\u7EC3\u53F0\u9700\u8981\u5148\u5B8C\u6210\u4E00\u6B21\u6388\u6743\u3002",
   "page.auth": "\u53BB\u6388\u6743",
   "page.credit": "\u57FA\u4E8E YuJunZhiXue/dsh-purge 1.1.71 \u72EC\u7ACB\u7EF4\u62A4 \xB7 MIT \xB7 \u4FDD\u7559\u539F\u4F5C\u8005\u7F72\u540D",
@@ -9749,15 +9749,15 @@ var panelZh = {
   "maint.fallback": "\u5DF2\u663E\u793A\u5907\u7528\u5217\u8868",
   "maint.latest": "\u5F53\u524D\u5DF2\u662F\u6700\u65B0\u6B63\u5F0F\u7248",
   "maint.timeout": "\u7EF4\u62A4\u8BF7\u6C42\u8D85\u65F6\uFF0C\u64CD\u4F5C\u53EF\u80FD\u4ECD\u5728\u6267\u884C\uFF1B\u8BF7\u5148\u5237\u65B0\u72B6\u6001\uFF0C\u52FF\u91CD\u590D\u63D0\u4EA4\u3002",
-  "maint.title": "\u793E\u533A\u7248\u7EF4\u62A4",
+  "maint.title": "\u7248\u672C\u7EF4\u62A4",
   "maint.heading": "\u7EF4\u62A4\uFF1A\u66F4\u65B0\u4E0E\u672C\u673A\u5907\u4EFD",
   "maint.local": "\u672C\u673A v",
   "maint.current": "\u5F53\u524D",
-  "maint.check": "\u68C0\u67E5\u793E\u533A\u7248\u66F4\u65B0",
+  "maint.check": "\u68C0\u67E5\u66F4\u65B0",
   "maint.noHistory": "\u8FD8\u6CA1\u6709\u52A8\u4F5C\u8BB0\u5F55",
   "maint.history": "\u6700\u8FD1\u52A8\u4F5C",
   "maint.releases": "\u53D1\u884C\u8BB0\u5F55",
-  "maint.chooseRelease": "\u9009\u62E9\u793E\u533A\u53D1\u884C\u7248\u672C",
+  "maint.chooseRelease": "\u9009\u62E9\u53D1\u884C\u7248\u672C",
   "maint.installSelected": "\u5B89\u88C5\u6240\u9009\u7248\u672C",
   "maint.backups": "\u672C\u673A\u5907\u4EFD",
   "maint.refresh": "\u5237\u65B0\u5907\u4EFD\u5217\u8868",
@@ -9864,7 +9864,7 @@ var zh = {
   "envGate.skipNo": "\u8FD4\u56DE",
   "envGate.skipYes": "\u786E\u8BA4\u6682\u4E0D\u914D\u7F6E",
   "envGate.go": "\u53BB\u73AF\u5883\u9002\u914D",
-  "compat.host": "dsh-purge Community {version} \xB7 \u5BBF\u4E3B DSH {host} \xB7 \u517C\u5BB9\u7EA7\u522B\uFF1A{level}",
+  "compat.host": "dsh-purge-own {version} \xB7 \u5BBF\u4E3B DSH {host} \xB7 \u517C\u5BB9\u7EA7\u522B\uFF1A{level}",
   "compat.loading": "\u6B63\u5728\u8BFB\u53D6\u5BBF\u4E3B\u7248\u672C\u2026",
   "compat.unavailable": "\u8BFB\u4E0D\u5230\u5BBF\u4E3B\u517C\u5BB9\u4FE1\u606F\uFF1A{error}",
   "compat.level.qualified": "\u5DF2\u56DE\u5F52\u9A8C\u8BC1",
@@ -10352,7 +10352,7 @@ var panelEn = {
   "page.stillArchive": " Switch incomplete. DSH started from app.asar. Writes to app/ do not confirm that the changes are loaded.",
   "page.unconfirmed": " Switch incomplete. Disk writes cannot confirm that changes in app/ are loaded.",
   "page.unpacked": "\u2713 Started from the unpacked directory",
-  "page.community": "Community ",
+  "page.community": "Version ",
   "page.authRequired": "Authorize the lab before first use.",
   "page.auth": "Review authorization",
   "page.credit": "Independently maintained. Based on YuJunZhiXue/dsh-purge 1.1.71 under MIT, with original attribution.",
@@ -10516,15 +10516,15 @@ var panelEn = {
   "maint.fallback": "Showing the fallback list",
   "maint.latest": "You have the latest stable release",
   "maint.timeout": "The request timed out and could still be running. Refresh the status before trying again.",
-  "maint.title": "Community maintenance",
+  "maint.title": "Maintenance",
   "maint.heading": "Updates and local backups",
   "maint.local": "Local v",
   "maint.current": "Current",
-  "maint.check": "Check for community updates",
+  "maint.check": "Check for updates",
   "maint.noHistory": "No recent activity",
   "maint.history": "Recent activity",
   "maint.releases": "Release notes",
-  "maint.chooseRelease": "Choose a community release",
+  "maint.chooseRelease": "Choose a release",
   "maint.installSelected": "Install selected version",
   "maint.backups": "Local backups",
   "maint.refresh": "Refresh backups",
@@ -10631,7 +10631,7 @@ var en = {
   "envGate.skipNo": "Back",
   "envGate.skipYes": "Continue without tools",
   "envGate.go": "Open Env adapt",
-  "compat.host": "dsh-purge Community {version} \xB7 host DSH {host} \xB7 compatibility: {level}",
+  "compat.host": "dsh-purge-own {version} \xB7 host DSH {host} \xB7 compatibility: {level}",
   "compat.loading": "Reading the host version\u2026",
   "compat.unavailable": "Host compatibility is unavailable: {error}",
   "compat.level.qualified": "regression verified",
@@ -15887,7 +15887,7 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
       h(
         "a",
         {
-          href: "https://github.com/kingcharleslzy-ai/dsh-purge/releases",
+          href: "https://github.com/zhemed/dsh-purge-own/releases",
           target: "_blank",
           rel: "noreferrer"
         },
@@ -17338,7 +17338,7 @@ function EnvAdaptSendGate() {
 }
 
 // src/entry.js
-var name = false ? "dsh-purge-community" : "dsh-purge-panel";
+var name = false ? "dsh-purge-own" : "dsh-purge-panel";
 var inject = ["slots", "locale"];
 function PurgeIcon({ size = 20 } = {}) {
   return h(
@@ -17395,7 +17395,7 @@ function NoticePage() {
     WelcomeNotice,
     {
       inline: true,
-      repo: false ? "https://github.com/kingcharleslzy-ai/dsh-purge" : void 0
+      repo: false ? "https://github.com/zhemed/dsh-purge-own" : void 0
     },
     h(PurgePage)
   );
@@ -17413,7 +17413,7 @@ function PanelOverlays() {
     null,
     h("style", null, PURGE_CSS),
     compact ? null : h(WelcomeNotice, {
-      repo: false ? "https://github.com/kingcharleslzy-ai/dsh-purge" : void 0
+      repo: false ? "https://github.com/zhemed/dsh-purge-own" : void 0
     }),
     h(EnvAdaptSendGate),
     h(CompactionGuardNotice),
@@ -17468,7 +17468,7 @@ function apply(ctx) {
     () => ctx.slots.register(
       {
         name: "plugins.bundle.config",
-        key: false ? "dsh-purge-community" : "dsh-purge-panel",
+        key: false ? "dsh-purge-own" : "dsh-purge-panel",
         inject: () => ({ t })
       },
       DetailSettings

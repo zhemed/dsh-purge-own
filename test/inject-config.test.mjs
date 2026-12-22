@@ -99,8 +99,8 @@ test('findPluginEntry：没有 loader 时安全返回 undefined', () => {
 });
 
 test('findPluginEntry：按包名命中，跳过 disabled', () => {
-  const live = { options: { name: 'dsh-purge-community' }, disabled: false };
-  const dead = { options: { name: 'dsh-purge-community' }, disabled: true };
+  const live = { options: { name: 'dsh-purge-own' }, disabled: false };
+  const dead = { options: { name: 'dsh-purge-own' }, disabled: true };
   const other = { options: { name: 'some-other-plugin' }, disabled: false };
 
   const ctxDeadFirst = { get: () => ({ entries: () => [dead, other, live] }) };
@@ -112,7 +112,7 @@ test('findPluginEntry：按包名命中，跳过 disabled', () => {
 
 test('writes only the owner entry; ambiguous, stale and unaddressable entries never write', async () => {
   const old = { options: { name: 'dsh-purge' } };
-  const own = { options: { name: 'dsh-purge-community' } };
+  const own = { options: { name: 'dsh-purge-own' } };
   for (const entries of [[old, own], [own, old]]) {
     const edits = [];
     const editor = {
@@ -146,7 +146,7 @@ test('DSH registry metadata only, preserving IDs across display name changes and
   const rows=await listPresets(ctx);
   assert.deepEqual(rows[0],{id:'A',name:'本地',isDefault:true,broken:''});
   assert.equal(rows[1].broken,'invalid');
-  const entry={options:{name:'dsh-purge-community'}};
+  const entry={options:{name:'dsh-purge-own'}};
   const current={enabled:false,excludePresets:['old'],postPrompt:'preserved',layers:{boost:false}};
   let live=current;
   const editor={loader:{entries:()=>[entry]},configEditor:{edit:(_,update)=>{live=update(live)}}};
