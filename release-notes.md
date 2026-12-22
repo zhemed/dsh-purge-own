@@ -1,3 +1,15 @@
+# 0.0.2
+
+## 中文
+
+- 移除默认提示词中强制使用简体中文回复的两处规则；保留“代码标识符、命令、日志和错误信息保持原语言”的要求。
+- 版本号更新为 0.0.2。
+
+## English
+
+- Removed both default-prompt rules that forced replies in Simplified Chinese. The rule to keep code identifiers, commands, logs and error messages in their original language stays.
+- Version bumped to 0.0.2.
+
 # 0.0.1
 
 ## 中文

@@ -1,6 +1,6 @@
 {
   "name": "dsh-purge-own",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "dsh-purge-own：DeepSeek Harness 的提示词与配置管理插件，基于 dsh-purge Community 1.8.19 的独立维护基线（原 dsh-purge 作者：小杨 / YuJunZhiXue）。",
   "type": "module",
   "main": "lib/index.js",
@@ -103,7 +103,7 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/zhemed/dsh-purge-own/releases/download/v0.0.1/dsh-purge-own-0.0.1.tgz",
+      "tarball": "https://github.com/zhemed/dsh-purge-own/releases/download/v0.0.2/dsh-purge-own-0.0.2.tgz",
       "git": "https://github.com/zhemed/dsh-purge-own.git"
     },
     "compatibility": {

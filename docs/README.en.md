@@ -1,6 +1,6 @@
 # dsh-purge-own
 
-Current version 0.0.1 · supports **DSH Desktop 0.3.0-rc.4** · [compatibility](compatibility.md)
+Current version 0.0.2 · supports **DSH Desktop 0.3.0-rc.4** · [compatibility](compatibility.md)
 
 ## Install
 
@@ -13,11 +13,11 @@ Current version 0.0.1 · supports **DSH Desktop 0.3.0-rc.4** · [compatibility](
 1. Use an initialized DSH profile (for example `web`) and run the official CLI with the versioned TGZ:
 
 ```sh
-dsh plugin --profile web add "https://github.com/zhemed/dsh-purge-own/releases/download/v0.0.1/dsh-purge-own-0.0.1.tgz"
+dsh plugin --profile web add "https://github.com/zhemed/dsh-purge-own/releases/download/v0.0.2/dsh-purge-own-0.0.2.tgz"
 ```
 
 2. Restart the DSH instance yourself when convenient. The plugin panel appears beside the session title.
-3. A standalone plugin market index is not published for 0.0.1. Use the CLI or the installer scripts below instead.
+3. A standalone plugin market index is not published yet. Use the CLI or the installer scripts below instead.
 
 Use the actual instance's profile and `DSH_HOME`. This project distributes via GitHub releases; do not substitute bare npm package names. The official CLI does not run the installer's SHA256 check, migration snapshot or rollback wrapper.
 
