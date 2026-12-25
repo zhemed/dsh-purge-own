@@ -1,6 +1,6 @@
 {
   "name": "dsh-purge-own",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "dsh-purge-own：DeepSeek Harness 的提示词与配置管理插件，基于 dsh-purge Community 1.8.19 的独立维护基线（原 dsh-purge 作者：小杨 / YuJunZhiXue）。",
   "type": "module",
   "main": "lib/index.js",
@@ -103,11 +103,11 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/zhemed/dsh-purge-own/releases/download/v0.0.2/dsh-purge-own-0.0.2.tgz",
+      "tarball": "https://github.com/zhemed/dsh-purge-own/releases/download/v0.0.3/dsh-purge-own-0.0.3.tgz",
       "git": "https://github.com/zhemed/dsh-purge-own.git"
     },
     "compatibility": {
-      "dsh": ">=0.2.1-rc.1 <0.4.0-0",
+      "dsh": ">=0.2.1-rc.1 <0.4.0-0 || 0.4.0-alpha.1",
       "profiles": [
         "desktop",
         "web"
@@ -125,7 +125,8 @@
         "0.3.0-rc.1": "compatible",
         "0.3.0-rc.2": "compatible",
         "0.3.0-rc.3": "compatible",
-        "0.3.0-rc.4": "compatible"
+        "0.3.0-rc.4": "compatible",
+        "0.4.0-alpha.1": "compatible"
       }
     }
   },
@@ -138,7 +139,7 @@
   "engines": {
     "node": ">=18"
   },
-  "dshTarget": "0.3.0-rc.4",
+  "dshTarget": "0.4.0-alpha.1",
   "contributors": [
     "小杨 / YuJunZhiXue (original dsh-purge author)",
     {

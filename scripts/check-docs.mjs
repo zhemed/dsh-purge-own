@@ -49,8 +49,8 @@ if (!agents.includes(`当前版本：**${version}**`)) {
 if (!agents.includes(`\`dsh-purge-own\` ${version}`)) {
   problems.push(`AGENTS.md §9 版本表未同步到 ${version}`);
 }
-const hostLine = readme.match(/适配 \*\*DSH Desktop ([0-9a-z.\-]+)\*\*/i);
-if (!hostLine) problems.push("README.md 缺少「适配 DSH Desktop …」的版本行");
+const hostLine = readme.match(/适配 \*\*DSH(?: Desktop)? ([0-9a-z.\-]+)/i);
+if (!hostLine) problems.push("README.md 缺少「适配 DSH …」的版本行");
 
 // Copyable release commands must move with the package version, not retain an old TGZ.
 for (const file of ["README.md", "docs/README.en.md"]) {

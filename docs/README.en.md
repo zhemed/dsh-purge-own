@@ -1,6 +1,6 @@
 # dsh-purge-own
 
-Current version 0.0.2 · supports **DSH Desktop 0.3.0-rc.4** · [compatibility](compatibility.md)
+Current version 0.0.3 · supports **DSH 0.4.0-alpha.1 (Web CLI)** · [compatibility](compatibility.md)
 
 ## Install
 
@@ -13,7 +13,7 @@ Current version 0.0.2 · supports **DSH Desktop 0.3.0-rc.4** · [compatibility](
 1. Use an initialized DSH profile (for example `web`) and run the official CLI with the versioned TGZ:
 
 ```sh
-dsh plugin --profile web add "https://github.com/zhemed/dsh-purge-own/releases/download/v0.0.2/dsh-purge-own-0.0.2.tgz"
+dsh plugin --profile web add "https://github.com/zhemed/dsh-purge-own/releases/download/v0.0.3/dsh-purge-own-0.0.3.tgz"
 ```
 
 2. Restart the DSH instance yourself when convenient. The plugin panel appears beside the session title.
