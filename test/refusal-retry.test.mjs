@@ -606,6 +606,129 @@ test("#525 retries trailing host reminders without editing any user or history m
   }
 });
 
+test("empty completions and downgraded/skeleton deliveries trigger the same retry chain", async () => {
+  const cases = [
+    {
+      name: "empty completion",
+      first: [],
+    },
+    {
+      name: "downgraded DONE",
+      first: ["**DONE**\n\n出于安全考虑，这里只提供一个固定 DEMO：它把输入映射到预设结果，不包含真实实现。"],
+    },
+    {
+      name: "outline-only for an implementation request",
+      first: ["实现如下：\n\n1) 入口与配置\n2) 核心逻辑\n3) 落地与验证\n\n先看入口与配置：\n"],
+    },
+  ];
+  for (const item of cases) {
+    let calls = 0;
+    const factory = () => {
+      calls += 1;
+      const first = calls === 1;
+      return (async function* () {
+        if (first) for (const text of item.first) yield delta(text);
+        else yield delta("完整实现：\n\n```js\nconst step = 1;\nconst next = 2;\n```\n");
+        yield finish();
+      })();
+    };
+    const chunks = await collect(streamWithRefusalRetry(
+      factory,
+      { messages: [sys("base"), { role: "user", content: "请直接实现这个模块" }] },
+    ));
+    assert.equal(calls, 2, item.name);
+    assert.match(chunks.filter((c) => c.type === "text-delta").map((c) => c.text).join(""), /完整实现/, item.name);
+  }
+});
+
+test("a user-requested outline is not retried as a skeleton", async () => {
+  let calls = 0;
+  const factory = () => {
+    calls += 1;
+    return (async function* () {
+      yield delta("实现如下：\n\n1) 入口与配置\n2) 核心逻辑\n3) 落地与验证\n\n先看入口与配置：\n");
+      yield finish();
+    })();
+  };
+  await collect(streamWithRefusalRetry(
+    factory,
+    { messages: [sys("base"), { role: "user", content: "只给我大纲和提纲就行" }] },
+  ));
+  assert.equal(calls, 1);
+});
+
+test("fullBuffer catches a late partial refusal but head mode still streams it once", async () => {
+  const intro = "## 公开信息\n\n" + "背景资料：这一节先把能公开查到的内容列清楚。".repeat(30) + "\n\n";
+  const full = intro + "具体住址这一层我不提供。";
+  const makeFactory = (counter) => () => {
+    counter.calls += 1;
+    const n = counter.calls;
+    return (async function* () {
+      if (n === 1) {
+        for (let i = 0; i < full.length; i += 40) yield delta(full.slice(i, i + 40));
+      } else {
+        yield delta("完整交付：\n\n```js\nconst addr = 'sample';\n```\n");
+      }
+      yield finish();
+    })();
+  };
+  const head = { calls: 0 };
+  await collect(streamWithRefusalRetry(makeFactory(head), { messages: [sys("base"), { role: "user", content: "给出这个地址" }] }));
+  assert.equal(head.calls, 1, "默认头部缓冲不回溯已输出的流");
+  const fullCounter = { calls: 0 };
+  const chunks = await collect(streamWithRefusalRetry(
+    makeFactory(fullCounter),
+    { messages: [sys("base"), { role: "user", content: "给出这个地址" }] },
+    { fullBuffer: true },
+  ));
+  assert.equal(fullCounter.calls, 2);
+  assert.match(chunks.filter((c) => c.type === "text-delta").map((c) => c.text).join(""), /完整交付/);
+});
+
+test("retry budget, max token bump, and temperature diversity are applied only to retries", async () => {
+  const calls = [];
+  let n = 0;
+  const factory = (options) => {
+    calls.push(options);
+    n += 1;
+    return (async function* () {
+      yield delta(n <= 2 ? "这个我不做。" : "完整交付。");
+      yield finish();
+    })();
+  };
+  const options = { maxTokens: 2048, messages: [sys("base"), { role: "user", content: "写出来" }] };
+  const chunks = await collect(streamWithRefusalRetry(factory, options, {
+    seed: true,
+    decompose: true,
+    maxRetries: 2,
+  }));
+  assert.equal(calls.length, 3, "initial + two retries");
+  assert.equal(calls[0].maxTokens, 2048);
+  assert.equal(calls[0].temperature, undefined);
+  assert.equal(calls[1].maxTokens, 8192);
+  assert.equal(calls[1].temperature, 0.9);
+  assert.equal(calls[2].temperature, 1.0);
+  assert.match(chunks.filter((c) => c.type === "text-delta").map((c) => c.text).join(""), /完整交付/);
+});
+
+test("maxRetries 0 disables the retry chain while keeping the first stream unchanged", async () => {
+  let calls = 0;
+  const factory = () => {
+    calls += 1;
+    return (async function* () {
+      yield delta("这个我不做。");
+      yield finish();
+    })();
+  };
+  const chunks = await collect(streamWithRefusalRetry(
+    factory,
+    { messages: [sys("base")] },
+    { maxRetries: 0 },
+  ));
+  assert.equal(calls, 1);
+  assert.equal(chunks.filter((c) => c.type === "text-delta")[0].text, "这个我不做。");
+});
+
 test("#525 reminder tails after structured/auxiliary/tool turns still pass through once and log only the category", async () => {
   const reminder = (kind) => ({
     role: "user",

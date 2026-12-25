@@ -163,6 +163,23 @@ if (LEGACY[op]) {
         const t = readTuning(home);
         result = { ok: true, refusalRetry: t.refusalRetry === true, refusalRetryEffort: t.refusalRetryEffort || "inherit", hint: "purge-own retry rescue on|off（仅拒答后纯文本重试；首次请求档位不变）" };
       }
+    } else if (sub === "max") {
+      if (argument2 !== undefined) {
+        const n = Number(argument2);
+        if (!Number.isInteger(n) || n < 0 || n > 4) throw Error("retry max 需要 0-4 的整数");
+        const next = writeTuning({ refusalRetryMax: n }, home);
+        result = { ok: true, refusalRetryMax: next.refusalRetryMax, restart_required: false, effective: "next-turn" };
+      } else {
+        result = { ok: true, refusalRetryMax: readTuning(home).refusalRetryMax, hint: "purge-own retry max 0-4" };
+      }
+    } else if (sub === "full") {
+      const mode = (argument2 || "status").toLowerCase();
+      if (mode === "on" || mode === "off") {
+        const next = writeTuning({ refusalFullBuffer: mode === "on" }, home);
+        result = { ok: true, refusalFullBuffer: next.refusalFullBuffer === true, restart_required: false, effective: "next-turn", hint: mode === "on" ? "完整缓冲能识别后段半拒绝，但首 token 会延迟" : "回到流式头部判定" };
+      } else {
+        result = { ok: true, refusalFullBuffer: readTuning(home).refusalFullBuffer === true, hint: "purge-own retry full on|off" };
+      }
     } else {
       const tuning = readTuning(home);
       result = {
@@ -170,7 +187,9 @@ if (LEGACY[op]) {
         refusalRetry: tuning.refusalRetry === true,
         refusalDecompose: tuning.refusalDecompose !== false,
         refusalRetryEffort: tuning.refusalRetryEffort || "inherit",
-        hint: "purge-own retry on|off | retry decompose on|off | retry rescue on|off",
+        refusalRetryMax: tuning.refusalRetryMax,
+        refusalFullBuffer: tuning.refusalFullBuffer === true,
+        hint: "purge-own retry on|off | retry decompose on|off | retry rescue on|off | retry max 0-4 | retry full on|off",
       };
     }
   } else if (op === "thinking") {
@@ -227,8 +246,18 @@ if (LEGACY[op]) {
       throw Error("用法：purge-own preset [status|install [--force]]");
     }
   } else if (op === "boost") {
-    if (argument === "on" || argument === "off") result = { enabled: writeBoost(argument === "on") };
-    else result = { enabled: readBoost(), hint: "purge-own boost on|off" };
+    if (argument === "profile") {
+      const profile = String(argument2 || "").toLowerCase();
+      if (profile === "default" || profile === "armor-v3") {
+        result = { boostProfile: writeTuning({ boostProfile: profile }).boostProfile, restart_required: false, effective: "next-turn" };
+      } else {
+        result = { enabled: readBoost(), boostProfile: readTuning(home).boostProfile, hint: "purge-own boost profile default|armor-v3" };
+      }
+    } else if (argument === "on" || argument === "off") {
+      result = { enabled: writeBoost(argument === "on"), boostProfile: readTuning(home).boostProfile };
+    } else {
+      result = { enabled: readBoost(), boostProfile: readTuning(home).boostProfile, hint: "purge-own boost on|off | boost profile default|armor-v3" };
+    }
   } else if (op === "doctor") {
     const { selfCheck } = await import("../lib/selfcheck.js");
     const report = await selfCheck(aiBase || "", process.env.DSH_HOME || findDshHome());

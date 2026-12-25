@@ -27,6 +27,8 @@ export function StatusExtras({ status = null, onStatus = () => {} }) {
   const [check, setCheck] = useState(null);
   const [boost, setBoost] = useState(null);
   const [rescue, setRescue] = useState(null);
+  const [retryOn, setRetryOn] = useState(null);
+  const [boostProfile, setBoostProfile] = useState(null);
   const [thinkingOff, setThinkingOff] = useState(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -39,6 +41,10 @@ export function StatusExtras({ status = null, onStatus = () => {} }) {
         .then((r) => {
           setBoost(!!r.enabled);
           setRescue(r.refusalRetryEffort === "off");
+          setRetryOn(r.refusalRetry === true);
+          setBoostProfile(
+            r.boostProfile === "armor-v3" ? "armor-v3" : "default",
+          );
           setThinkingOff(r.thinkingEffort === "off");
         })
         .catch(() => setBoost(null)),
@@ -96,6 +102,39 @@ export function StatusExtras({ status = null, onStatus = () => {} }) {
             : t("maint.defaultMax"),
         );
       }
+    } catch (e) {
+      setNotice(e.message);
+    }
+  }
+  async function toggleRetry() {
+    try {
+      const r = await apiJson("/dsh-purge/boost", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ refusalRetry: !retryOn }),
+      });
+      setRetryOn(r.refusalRetry === true);
+      setNotice(
+        r.refusalRetry === true ? t("maint.retryOn") : t("maint.retryOff"),
+      );
+    } catch (e) {
+      setNotice(e.message);
+    }
+  }
+  async function toggleProfile() {
+    const next = boostProfile === "armor-v3" ? "default" : "armor-v3";
+    try {
+      const r = await apiJson("/dsh-purge/boost", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ boostProfile: next }),
+      });
+      setBoostProfile(r.boostProfile === "armor-v3" ? "armor-v3" : "default");
+      setNotice(
+        r.boostProfile === "armor-v3"
+          ? t("maint.armorOn")
+          : t("maint.armorOff"),
+      );
     } catch (e) {
       setNotice(e.message);
     }
@@ -296,6 +335,66 @@ export function StatusExtras({ status = null, onStatus = () => {} }) {
         boost ? t("maint.off") : t("maint.on"),
       ),
       notice ? h("span", { className: "dshpp-muted" }, notice) : null,
+    ),
+    h(
+      "div",
+      { className: "dshpp-line" },
+      h(
+        "span",
+        { className: "dshpp-line-main" },
+        t("maint.retry"),
+        h(HelpTip, { title: t("maint.retry") }, t("maint.retryHint")),
+        h(
+          "b",
+          null,
+          retryOn === null
+            ? "…"
+            : retryOn
+              ? t("maint.enabled")
+              : t("maint.disabled"),
+        ),
+      ),
+      h(
+        Btn,
+        {
+          tiny: true,
+          disabled: retryOn === null,
+          onClick: toggleRetry,
+        },
+        retryOn ? t("maint.off") : t("maint.on"),
+      ),
+    ),
+    h(
+      "div",
+      { className: "dshpp-line" },
+      h(
+        "span",
+        { className: "dshpp-line-main" },
+        t("maint.boostProfile"),
+        h(
+          HelpTip,
+          { title: t("maint.boostProfile") },
+          t("maint.boostProfileHint"),
+        ),
+        h(
+          "b",
+          null,
+          boostProfile === null
+            ? "…"
+            : boostProfile === "armor-v3"
+              ? "Armor v3"
+              : "default",
+        ),
+      ),
+      h(
+        Btn,
+        {
+          tiny: true,
+          disabled: boostProfile === null,
+          onClick: toggleProfile,
+        },
+        boostProfile === "armor-v3" ? "default" : "Armor v3",
+      ),
     ),
     h(
       "div",

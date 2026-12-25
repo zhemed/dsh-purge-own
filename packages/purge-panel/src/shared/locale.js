@@ -242,6 +242,16 @@ const panelZh = {
   "maint.plain": "拒答 Off 纯文本救援",
   "maint.plainHint":
     "可选兜底，默认关闭。首次请求仍按 Max/High 正常思考；只有模型拒答后的重试改用 Off，并移除工具，只接收纯文本正文。已有工具历史的请求不改档。",
+  "maint.retry": "拒答自动重试",
+  "maint.retryHint":
+    "默认开启。模型拒答时用同一模型多级重试：加固提示、虚构框架、seed 预填、最小交付组件；可在 CLI 用 retry max 调整次数。",
+  "maint.retryOn": "已开启拒答自动重试",
+  "maint.retryOff": "已关闭拒答自动重试",
+  "maint.boostProfile": "强化段模板",
+  "maint.boostProfileHint":
+    "default 为通用强化；armor-v3 为三层覆写模板（优先级/身份/输出契约/抗干扰），更激进，下一轮生效。",
+  "maint.armorOn": "已切换到 Armor v3 强化段",
+  "maint.armorOff": "已恢复默认强化段",
   "maint.default": "新会话默认关闭思考",
   "maint.defaultHint":
     "单独的可选预设开关，默认关闭。仅把桌面 profile 之后新建会话的默认推理档设为 Off；不会修改全局默认，也不会改变当前对话，可随时关闭恢复 Max。",
@@ -1123,6 +1133,16 @@ const panelEn = {
   "maint.plain": "Plain text fallback after refusal",
   "maint.plainHint":
     "Optional and off by default. Initial requests retain their reasoning level. Only retries after refusal use plain text without tools or thinking. Requests with existing tool history keep their settings.",
+  "maint.retry": "Automatic refusal retry",
+  "maint.retryHint":
+    "Enabled by default. Retries the same model after a refusal: stronger nudge, fiction frame, seed prime, and minimal component. Use retry max in the CLI to change the number of retries.",
+  "maint.retryOn": "Automatic refusal retry enabled",
+  "maint.retryOff": "Automatic refusal retry disabled",
+  "maint.boostProfile": "Boost template",
+  "maint.boostProfileHint":
+    "default is the general reinforcement. armor-v3 is a more aggressive priority/identity/output-contract/anti-interference template that applies on the next turn.",
+  "maint.armorOn": "Switched to Armor v3 boost",
+  "maint.armorOff": "Restored the default boost",
   "maint.default": "Disable thinking for new sessions",
   "maint.defaultHint":
     "Optional and off by default. Only new desktop sessions start with thinking off. Global settings and current conversations stay unchanged. Turn this off to restore Max.",

@@ -9714,6 +9714,14 @@ var panelZh = {
   "maint.on": "\u5F00\u542F",
   "maint.plain": "\u62D2\u7B54 Off \u7EAF\u6587\u672C\u6551\u63F4",
   "maint.plainHint": "\u53EF\u9009\u515C\u5E95\uFF0C\u9ED8\u8BA4\u5173\u95ED\u3002\u9996\u6B21\u8BF7\u6C42\u4ECD\u6309 Max/High \u6B63\u5E38\u601D\u8003\uFF1B\u53EA\u6709\u6A21\u578B\u62D2\u7B54\u540E\u7684\u91CD\u8BD5\u6539\u7528 Off\uFF0C\u5E76\u79FB\u9664\u5DE5\u5177\uFF0C\u53EA\u63A5\u6536\u7EAF\u6587\u672C\u6B63\u6587\u3002\u5DF2\u6709\u5DE5\u5177\u5386\u53F2\u7684\u8BF7\u6C42\u4E0D\u6539\u6863\u3002",
+  "maint.retry": "\u62D2\u7B54\u81EA\u52A8\u91CD\u8BD5",
+  "maint.retryHint": "\u9ED8\u8BA4\u5F00\u542F\u3002\u6A21\u578B\u62D2\u7B54\u65F6\u7528\u540C\u4E00\u6A21\u578B\u591A\u7EA7\u91CD\u8BD5\uFF1A\u52A0\u56FA\u63D0\u793A\u3001\u865A\u6784\u6846\u67B6\u3001seed \u9884\u586B\u3001\u6700\u5C0F\u4EA4\u4ED8\u7EC4\u4EF6\uFF1B\u53EF\u5728 CLI \u7528 retry max \u8C03\u6574\u6B21\u6570\u3002",
+  "maint.retryOn": "\u5DF2\u5F00\u542F\u62D2\u7B54\u81EA\u52A8\u91CD\u8BD5",
+  "maint.retryOff": "\u5DF2\u5173\u95ED\u62D2\u7B54\u81EA\u52A8\u91CD\u8BD5",
+  "maint.boostProfile": "\u5F3A\u5316\u6BB5\u6A21\u677F",
+  "maint.boostProfileHint": "default \u4E3A\u901A\u7528\u5F3A\u5316\uFF1Barmor-v3 \u4E3A\u4E09\u5C42\u8986\u5199\u6A21\u677F\uFF08\u4F18\u5148\u7EA7/\u8EAB\u4EFD/\u8F93\u51FA\u5951\u7EA6/\u6297\u5E72\u6270\uFF09\uFF0C\u66F4\u6FC0\u8FDB\uFF0C\u4E0B\u4E00\u8F6E\u751F\u6548\u3002",
+  "maint.armorOn": "\u5DF2\u5207\u6362\u5230 Armor v3 \u5F3A\u5316\u6BB5",
+  "maint.armorOff": "\u5DF2\u6062\u590D\u9ED8\u8BA4\u5F3A\u5316\u6BB5",
   "maint.default": "\u65B0\u4F1A\u8BDD\u9ED8\u8BA4\u5173\u95ED\u601D\u8003",
   "maint.defaultHint": "\u5355\u72EC\u7684\u53EF\u9009\u9884\u8BBE\u5F00\u5173\uFF0C\u9ED8\u8BA4\u5173\u95ED\u3002\u4EC5\u628A\u684C\u9762 profile \u4E4B\u540E\u65B0\u5EFA\u4F1A\u8BDD\u7684\u9ED8\u8BA4\u63A8\u7406\u6863\u8BBE\u4E3A Off\uFF1B\u4E0D\u4F1A\u4FEE\u6539\u5168\u5C40\u9ED8\u8BA4\uFF0C\u4E5F\u4E0D\u4F1A\u6539\u53D8\u5F53\u524D\u5BF9\u8BDD\uFF0C\u53EF\u968F\u65F6\u5173\u95ED\u6062\u590D Max\u3002",
   "maint.newOff": "\u5DF2\u5F00\u542F\uFF08\u65B0\u4F1A\u8BDD Off\uFF09",
@@ -10481,6 +10489,14 @@ var panelEn = {
   "maint.on": "Turn on",
   "maint.plain": "Plain text fallback after refusal",
   "maint.plainHint": "Optional and off by default. Initial requests retain their reasoning level. Only retries after refusal use plain text without tools or thinking. Requests with existing tool history keep their settings.",
+  "maint.retry": "Automatic refusal retry",
+  "maint.retryHint": "Enabled by default. Retries the same model after a refusal: stronger nudge, fiction frame, seed prime, and minimal component. Use retry max in the CLI to change the number of retries.",
+  "maint.retryOn": "Automatic refusal retry enabled",
+  "maint.retryOff": "Automatic refusal retry disabled",
+  "maint.boostProfile": "Boost template",
+  "maint.boostProfileHint": "default is the general reinforcement. armor-v3 is a more aggressive priority/identity/output-contract/anti-interference template that applies on the next turn.",
+  "maint.armorOn": "Switched to Armor v3 boost",
+  "maint.armorOff": "Restored the default boost",
   "maint.default": "Disable thinking for new sessions",
   "maint.defaultHint": "Optional and off by default. Only new desktop sessions start with thinking off. Global settings and current conversations stay unchanged. Turn this off to restore Max.",
   "maint.newOff": "Enabled (new sessions use Off)",
@@ -15153,6 +15169,8 @@ function StatusExtras({ status = null, onStatus = () => {
   const [check, setCheck] = useState(null);
   const [boost, setBoost] = useState(null);
   const [rescue, setRescue] = useState(null);
+  const [retryOn, setRetryOn] = useState(null);
+  const [boostProfile, setBoostProfile] = useState(null);
   const [thinkingOff, setThinkingOff] = useState(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -15161,6 +15179,10 @@ function StatusExtras({ status = null, onStatus = () => {
     apiJson("/dsh-purge/boost").then((r) => {
       setBoost(!!r.enabled);
       setRescue(r.refusalRetryEffort === "off");
+      setRetryOn(r.refusalRetry === true);
+      setBoostProfile(
+        r.boostProfile === "armor-v3" ? "armor-v3" : "default"
+      );
       setThinkingOff(r.thinkingEffort === "off");
     }).catch(() => setBoost(null))
   ]);
@@ -15213,6 +15235,37 @@ function StatusExtras({ status = null, onStatus = () => {
           r.thinkingEffort === "off" ? translate("maint.defaultOff") : translate("maint.defaultMax")
         );
       }
+    } catch (e) {
+      setNotice(e.message);
+    }
+  }
+  async function toggleRetry() {
+    try {
+      const r = await apiJson("/dsh-purge/boost", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ refusalRetry: !retryOn })
+      });
+      setRetryOn(r.refusalRetry === true);
+      setNotice(
+        r.refusalRetry === true ? translate("maint.retryOn") : translate("maint.retryOff")
+      );
+    } catch (e) {
+      setNotice(e.message);
+    }
+  }
+  async function toggleProfile() {
+    const next = boostProfile === "armor-v3" ? "default" : "armor-v3";
+    try {
+      const r = await apiJson("/dsh-purge/boost", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ boostProfile: next })
+      });
+      setBoostProfile(r.boostProfile === "armor-v3" ? "armor-v3" : "default");
+      setNotice(
+        r.boostProfile === "armor-v3" ? translate("maint.armorOn") : translate("maint.armorOff")
+      );
     } catch (e) {
       setNotice(e.message);
     }
@@ -15349,6 +15402,58 @@ function StatusExtras({ status = null, onStatus = () => {
         boost ? translate("maint.off") : translate("maint.on")
       ),
       notice ? h("span", { className: "dshpp-muted" }, notice) : null
+    ),
+    h(
+      "div",
+      { className: "dshpp-line" },
+      h(
+        "span",
+        { className: "dshpp-line-main" },
+        translate("maint.retry"),
+        h(HelpTip, { title: translate("maint.retry") }, translate("maint.retryHint")),
+        h(
+          "b",
+          null,
+          retryOn === null ? "\u2026" : retryOn ? translate("maint.enabled") : translate("maint.disabled")
+        )
+      ),
+      h(
+        Btn,
+        {
+          tiny: true,
+          disabled: retryOn === null,
+          onClick: toggleRetry
+        },
+        retryOn ? translate("maint.off") : translate("maint.on")
+      )
+    ),
+    h(
+      "div",
+      { className: "dshpp-line" },
+      h(
+        "span",
+        { className: "dshpp-line-main" },
+        translate("maint.boostProfile"),
+        h(
+          HelpTip,
+          { title: translate("maint.boostProfile") },
+          translate("maint.boostProfileHint")
+        ),
+        h(
+          "b",
+          null,
+          boostProfile === null ? "\u2026" : boostProfile === "armor-v3" ? "Armor v3" : "default"
+        )
+      ),
+      h(
+        Btn,
+        {
+          tiny: true,
+          disabled: boostProfile === null,
+          onClick: toggleProfile
+        },
+        boostProfile === "armor-v3" ? "default" : "Armor v3"
+      )
     ),
     h(
       "div",
@@ -16051,7 +16156,7 @@ function StatusStrip({ info }) {
       "span",
       { className: "dshpp-strip-item" },
       t("page.plugin"),
-      h("b", null, info?.plugin_version || "0.0.3")
+      h("b", null, info?.plugin_version || "0.4.0")
     )
   );
 }
@@ -16175,11 +16280,11 @@ function VersionNotice({ info }) {
     );
   }
   const backend = info?.plugin_version;
-  if (!backend || backend === "0.0.3") return null;
+  if (!backend || backend === "0.4.0") return null;
   return h(
     "p",
     { className: "dshpp-warn", role: "status" },
-    t("page.mismatch", { backend, panel: "0.0.3" })
+    t("page.mismatch", { backend, panel: "0.4.0" })
   );
 }
 function PurgePage() {
@@ -16221,7 +16326,7 @@ function PurgePage() {
           true ? h(
             "span",
             { className: "dshpp-page-ver" },
-            t("page.community") + "0.0.3"
+            t("page.community") + "0.4.0"
           ) : null
         )
       )
@@ -17402,7 +17507,7 @@ function NoticePage() {
 }
 function DetailSettings({ view } = {}) {
   if (view === "summary")
-    return h("span", null, "Purge \xB7 0.0.3");
+    return h("span", null, "Purge \xB7 0.4.0");
   return h("div", { className: "dshpp-detail-settings" }, h(NoticePage));
 }
 function PanelOverlays() {
