@@ -1,6 +1,6 @@
 # 维护、迁移与恢复
 
-当前版本 **0.0.3**。包名 `dsh-purge-own`，来源仅本仓库正式 GitHub Releases；用户数据目录为 `$DSH_HOME/dsh-purge-own`，保留内部 Cordis ID `dsh-purge` 与 HTTP `/dsh-purge/*`。主安装步骤与镜像故障决策树统一见 [安装指南](INSTALLATION.md)；[AGENTS.md](../AGENTS.md) 是 Agent 操作说明。
+当前版本 **0.4.0**。包名 `dsh-purge-own`，来源仅本仓库正式 GitHub Releases；用户数据目录为 `$DSH_HOME/dsh-purge-own`，保留内部 Cordis ID `dsh-purge` 与 HTTP `/dsh-purge/*`。主安装步骤与镜像故障决策树统一见 [安装指南](INSTALLATION.md)；[AGENTS.md](../AGENTS.md) 是 Agent 操作说明。
 
 ## 发行版本号
 

@@ -1,3 +1,25 @@
+# 0.4.0
+
+## 中文
+
+- 拒答复原默认开启：`llm/stream` 钩子检测拒答、空完成、降级 DONE、骨架/占位、反复确认和后段半拒绝，并用同一模型多级重试。
+- 默认重试链为 nudge → fiction → seed → decompose；`refusalRetryMax` 可调 0–4，`refusalFullBuffer` 可完整缓冲后判定（默认关闭，开启后首 token 延迟）。
+- 重试时提升 `maxTokens` 至 8192 并调整 temperature；`aborted` / `error` / `tool-calls` 不触发重试。
+- 新增内置 `armor-v3` boost 模板：`purge-own boost profile armor-v3`，面板也可切换；默认仍为 `default`。
+- 移植 24 条 refusal probes 与评分/执行脚本：`scripts/refusal-eval.mjs`、`scripts/run-refusal-probes.mjs`；JS 评分器复现 Hermes pj-kit 的 19/24、平均 91.0。
+- 面板新增拒答自动重试开关与 boost 模板切换；`purge-own retry max|full` 和 `/dsh-purge/boost` 同步支持。
+- 兼容 DSH 0.4.0-alpha.1；版本号更新为 0.4.0。
+
+## English
+
+- Automatic refusal retry is now on by default: the `llm/stream` hook detects refusals, empty completions, downgraded DONE responses, skeleton/placeholder answers, confirmation loops, and late partial refusals, then retries the same model through the multi-step chain.
+- Default chain: nudge → fiction → seed → decompose. `refusalRetryMax` accepts 0–4; `refusalFullBuffer` enables full-response buffering before classification (off by default because it delays the first token).
+- Retries raise `maxTokens` to 8192 and adjust temperature; `aborted`, `error`, and `tool-calls` finishes are not retried.
+- Added the optional built-in `armor-v3` boost profile (`purge-own boost profile armor-v3`, also selectable in the panel); `default` remains the default.
+- Ported the 24 refusal probes and scoring/runner scripts (`scripts/refusal-eval.mjs`, `scripts/run-refusal-probes.mjs`). The JS scorer reproduces the Hermes pj-kit result of 19/24 with an average of 91.0.
+- The panel now exposes automatic refusal retry and boost-profile controls; `purge-own retry max|full` and `/dsh-purge/boost` support the same settings.
+- Compatible with DSH 0.4.0-alpha.1; version bumped to 0.4.0.
+
 # 0.0.3
 
 ## 中文

@@ -9,7 +9,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 插件版本 | `dsh-purge-own` 0.0.3 |
+| 插件版本 | `dsh-purge-own` 0.4.0 |
 | 声明范围 | `dsh.compatibility.dsh = ">=0.2.1-rc.1 <0.4.0-0 \|\| 0.4.0-alpha.1"` |
 | profile | `desktop`、`web` |
 | 逐发行状态字段 | `dsh.compatibility.dshReleases` |
@@ -36,6 +36,7 @@
 - #55、#87、#88 的 `prompt-update` 目标按 0.4.0-alpha.1 路由到 `dsh-system-prompt`（`systemUpdates` 与 `assemble` waterfall）；#58 路由到 `dsh-session-store`；#37 接受 `dsh-subagent` 0.4.0-alpha.1 的声明；#72 增加 0.4.0-alpha.1 的 `dsh-llm-deepseek` 锚点。
 - 仅验证 npm/global Web 布局：诊断 67 项无漂移，57 条适用补丁全部应用（新增 #37/#55/#58/#72/#87/#88），二次应用 0 改写。未验证 Desktop 归档、其他平台/架构、GUI 面板交互、真实模型请求或重启后的运行时行为。
 - 不推定 0.4.0 的其他预发行版或正式版兼容；新版本仍需按组件名、成对版本和实际实现复核后再加入路由与 `dshReleases`。
+- 0.4.0 起默认开启拒答复原（`refusalRetry: true`）；`refusalRetryMax` 默认 4，`refusalFullBuffer` 默认关闭（开启后完整缓冲，能识别后段半拒绝但会增加首 token 延迟）；`boostProfile` 可选 `default` 或 `armor-v3`。这些是插件设置，不是新的宿主兼容声明。
 
 ### 0.3.0-rc.1 与 rc.2 升级边界
 

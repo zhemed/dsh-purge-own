@@ -89,3 +89,22 @@ test("refusal retry rescue is opt-in and invalid values fall back", t => {
     assert.equal(readTuning(home).refusalRetryEffort, expected, String(saved));
   }
 });
+
+test("0.4 tuning defaults enable refusal retry and normalize new knobs", t => {
+  const { home, file } = fixture(t);
+  assert.equal(readTuning(home).refusalRetry, true);
+  assert.equal(readTuning(home).refusalRetryMax, 4);
+  assert.equal(readTuning(home).refusalFullBuffer, false);
+  assert.equal(readTuning(home).boostProfile, "default");
+  for (const [saved, expected] of [[-1, 4], [0, 0], [2, 2], [4, 4], [9, 4], ["x", 4]]) {
+    fs.writeFileSync(file, JSON.stringify({ refusalRetryMax: saved }));
+    assert.equal(readTuning(home).refusalRetryMax, expected, String(saved));
+  }
+  for (const [saved, expected] of [["armor-v3", "armor-v3"], ["default", "default"], ["other", "default"]]) {
+    fs.writeFileSync(file, JSON.stringify({ boostProfile: saved }));
+    assert.equal(readTuning(home).boostProfile, expected, saved);
+  }
+  fs.writeFileSync(file, JSON.stringify({ refusalRetry: false, refusalFullBuffer: true }));
+  assert.equal(readTuning(home).refusalRetry, false, "an explicit stored false is respected");
+  assert.equal(readTuning(home).refusalFullBuffer, true);
+});
