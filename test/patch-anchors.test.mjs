@@ -90,6 +90,7 @@ test("route prompt and history changes to split modules only on verified 0.3 lay
   }
   for (const [version, split] of [
     ["0.2.2-rc.5", false], ["0.3.0-rc.1", true], ["0.3.0-rc.2", true], ["0.3.0-rc.3", true], ["0.3.1", false],
+    ["0.4.0-alpha.1", true], ["0.4.0-alpha.2", false],
   ]) {
     for (const name of names) fs.writeFileSync(path.join(base, name, "package.json"),
       JSON.stringify({ name: "@deepseek-ai/" + name, version }));
@@ -110,6 +111,27 @@ test("route prompt and history changes to split modules only on verified 0.3 lay
       assert.ok(result.files[55][0].error);
     }
   }
+});
+
+test("0.4.0-alpha.1 keeps later system messages in the current system field (#72)", () => {
+  const source = [
+    "\t\t\tif (text.length === 0) continue;",
+    "\t\t\tif (inHistory && messages.length > 0) systemUpdates.push({",
+    "\t\t\t\trole: \"system\",",
+    "\t\t\t\tcontent: [{",
+    "\t\t\t\t\ttype: \"text\",",
+    "\t\t\t\t\ttext",
+    "\t\t\t\t}]",
+    "\t\t\t});",
+    "\t\t\telse historySystem = [historySystem, text].filter(Boolean).join(\"\\n\\n\");",
+    "\t\t\tcontinue;",
+  ].join("\n");
+  const out = applyReplacementsToText(source, patch(72));
+  assert.equal(out.changed, true);
+  assert.ok(patchApplied(out.text, patch(72)));
+  assert.ok(out.text.includes("historySystem = [historySystem, text].filter(Boolean).join(\"\\n\\n\"); // [dsh-purge] messages system field keeps the current prompt"));
+  assert.ok(!out.text.includes("systemUpdates.push"));
+  assert.equal(applyReplacementsToText(out.text, patch(72)).changed, false);
 });
 
 test("0.2.1 rewind marker drops sent messages on append", () => {

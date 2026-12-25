@@ -1,3 +1,21 @@
+# 0.0.3
+
+## 中文
+
+- 适配 DSH 0.4.0-alpha.1（npm/global Web CLI）：拆分模块路由与版本校验收录 0.4.0-alpha.1。
+- 补丁迁移：#55、#87、#88 的提示词更新目标路由到 `dsh-system-prompt`，#58 路由到 `dsh-session-store`；#37 接受 `dsh-subagent` 0.4.0-alpha.1；#72 增加 0.4.0-alpha.1 的 `dsh-llm-deepseek` 锚点。
+- 0.4.0-alpha.1 实测：诊断 67 项无漂移，57 条适用补丁全部应用（新增 #37/#55/#58/#72/#87/#88），二次应用 0 改写。
+- 兼容声明更新为 `>=0.2.1-rc.1 <0.4.0-0 || 0.4.0-alpha.1`，`dshTarget` 更新为 0.4.0-alpha.1；未列出的 0.4 预发行版与 Desktop 0.4 仍未验证。
+- 版本号更新为 0.0.3。
+
+## English
+
+- Adapted to DSH 0.4.0-alpha.1 (npm/global Web CLI): split-module routing and version checks now accept 0.4.0-alpha.1.
+- Patch migration: #55, #87, and #88 route prompt updates to `dsh-system-prompt`; #58 routes to `dsh-session-store`; #37 accepts the `dsh-subagent` 0.4.0-alpha.1 declarations; #72 adds the 0.4.0-alpha.1 `dsh-llm-deepseek` anchor.
+- Verified on 0.4.0-alpha.1: 67 diagnostics with no drift, all 57 applicable patches applied (including new #37/#55/#58/#72/#87/#88), and zero rewrites on a second apply.
+- Compatibility declaration is now `>=0.2.1-rc.1 <0.4.0-0 || 0.4.0-alpha.1`, with `dshTarget` set to 0.4.0-alpha.1; other 0.4 prereleases and Desktop 0.4 remain unverified.
+- Version bumped to 0.0.3.
+
 # 0.0.2
 
 ## 中文
